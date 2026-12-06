@@ -1,9 +1,8 @@
 ﻿.home {
   --wine: #641c2d;
-  --cream: #fff9df;
   --gold: #f4e9bb;
   color: var(--wine);
-  background: var(--cream);
+  background: var(--canvas);
 }
 .hero, .story { display: grid; grid-template-columns: 48% 52%; }
 .hero { min-height: clamp(480px, 45vw, 680px); }
@@ -15,9 +14,10 @@
   justify-content: center;
 }
 .heroCopy {
-  color: var(--cream);
-  background: repeating-linear-gradient(90deg, transparent 0 11px, #ffe9b009 11px 12px), var(--wine);
+  color: var(--canvas);
+  background: var(--wine) url('/brand/box-stripes.png') left top / 1120px 1px repeat;
 }
+.heroCopy > :is(p, h1) { text-shadow: 0 1px 3px var(--wine); }
 .eyebrow, .caption small {
   display: block;
   font-size: 11px;
@@ -32,11 +32,11 @@
 .hero h1 em { color: #f7e5a4; font-style: normal; }
 .heroCopy > p:last-of-type, .storyCopy > p:last-of-type { max-width: 44ch; font-size: 15px; line-height: 1.7; }
 .button, .textLink { display: inline-flex; align-items: center; gap: 25px; font-weight: 600; font-size: 13px; margin-top: 28px; }
-.button { padding: 15px 20px; background: #f7e8b6; color: var(--wine); }
-.button:hover { background: var(--cream); }
-.visual, .card { position: relative; overflow: hidden; background: #e9dfc5; }
+.button { padding: 15px 20px; background: var(--canvas); color: var(--wine); }
+.button:hover { text-decoration: underline; }
+.visual, .card { position: relative; overflow: hidden; background: var(--canvas); }
 .visual img, .card img { object-fit: cover; }
-.highlights { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--gold); padding: 17px 5vw; text-align: center; }
+.highlights { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--canvas); padding: 17px 5vw; text-align: center; }
 .highlights a { font-size: 13px; padding: 6px; }
 .highlights a + a { border-left: 1px solid #641c2d40; }
 .highlights a:hover, .textLink:hover { text-decoration: underline; }
@@ -46,19 +46,19 @@
 .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .card { aspect-ratio: .84; }
 .card::after { content: ''; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, #3e101cda); }
-.caption { position: absolute; z-index: 1; inset: auto 7% 7%; display: flex; align-items: end; justify-content: space-between; gap: 8px; color: var(--cream); }
+.caption { position: absolute; z-index: 1; inset: auto 7% 7%; display: flex; align-items: end; justify-content: space-between; gap: 8px; color: var(--canvas); }
 .caption strong { display: block; font-size: clamp(21px, 2.3vw, 36px); line-height: 1.2; letter-spacing: -.045em; }
 .caption > span { border: 1px solid currentColor; border-radius: 50%; width: 36px; height: 36px; display: grid; place-items: center; }
 .card:hover .caption strong { text-decoration: underline; }
-.featured { background: #fffdf0; }
+.featured { background: var(--canvas); }
 .toolbar, .filters { display: flex; flex-wrap: wrap; gap: 8px; }
 .toolbar { align-items: center; justify-content: space-between; margin-bottom: 24px; gap: 16px; }
 .filters button, .toolbar input { font-size: 13px; padding: 10px 14px; border: 1px solid #b9a497; }
-.filters button[aria-pressed=true], .filters button:hover { background: var(--wine); color: var(--cream); }
+.filters button[aria-pressed=true], .filters button:hover { background: var(--wine); color: var(--canvas); }
 .toolbar input { background: transparent; max-width: 100%; }
 .products { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .textLink { border-bottom: 1px solid currentColor; padding-bottom: 4px; }
-.story { background: var(--gold); min-height: 390px; }
+.story { background: var(--canvas); min-height: 390px; }
 .story h2 { max-width: 12ch; margin-bottom: 20px; }
 @media (max-width: 900px) {
   .products { grid-template-columns: repeat(2, minmax(0, 1fr)); }

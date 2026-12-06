@@ -26,11 +26,6 @@ const HOUSE = [
 export function Footer({ brand, founded }: { brand: string; founded: string }) {
   return (
     <footer className={styles.footer}>
-      {brand.toLowerCase() === 'solevista' && (
-        <Link href="/" aria-label="Solevista home" className={styles.imprint}>
-          <span className={styles.footerWordmark} />
-        </Link>
-      )}
       <div className="container">
         <div className={styles.columns}>
           <FooterColumn title="Shop">
