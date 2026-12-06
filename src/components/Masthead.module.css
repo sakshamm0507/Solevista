@@ -22,7 +22,7 @@
 .wordmark {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: 3px;
   font-family: 'Brasika Display', 'Brasika', Georgia, serif;
   color: var(--accent);
   font-size: 22px;
