@@ -51,6 +51,8 @@
 .caption > span { border: 1px solid currentColor; border-radius: 50%; width: 36px; height: 36px; display: grid; place-items: center; }
 .card:hover .caption strong { text-decoration: underline; }
 .featured { background: var(--canvas); }
+.featured h2 { margin: 0 0 12px; }
+.editIntro { margin-bottom: 28px; }
 .toolbar, .filters { display: flex; flex-wrap: wrap; gap: 8px; }
 .toolbar { align-items: center; justify-content: space-between; margin-bottom: 24px; gap: 16px; }
 .filters button, .toolbar input { font-size: 13px; padding: 10px 14px; border: 1px solid #b9a497; }

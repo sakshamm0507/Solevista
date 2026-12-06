@@ -22,11 +22,11 @@ export default function HomePage() {
     <div className={styles.home}>
       <section className={styles.hero} aria-labelledby="hero-title">
         <div className={styles.heroCopy}>
-          <p className={styles.eyebrow}>Made for the way you move</p>
-          <p className={styles.tagline}>where style meets sole</p>
-          <h1 id="hero-title">Find your <em>every</em> step.</h1>
-          <p>From morning plans to after-hours moments, discover the pairs that make wherever you’re going feel like you.</p>
-          <a className={styles.button} href="#collections">Explore the collection <span aria-hidden="true">↗</span></a>
+          <p className={styles.eyebrow}>A STEP AHEAD OF ORDINARY</p>
+          <p className={styles.tagline}>Where style meets sole.</p>
+          <h1 id="hero-title">Step into your <em>style.</em></h1>
+          <p>From laid-back mornings to dressed-up evenings, find the pairs that make every outfit feel complete.</p>
+          <a className={styles.button} href="#collections">Discover your style <span aria-hidden="true">↗</span></a>
         </div>
         <div className={styles.visual}>
           <Image src="/homepage/hero.jpg" alt="Beige sneakers in rainbow light" fill preload sizes="(max-width: 650px) 100vw, 52vw" />
@@ -41,7 +41,7 @@ export default function HomePage() {
 
       <section id="collections" className={styles.section}>
         <p className={styles.eyebrow}>The collection</p>
-        <h2>Choose your direction.</h2>
+        <h2>What's your shoe story</h2>
         <div className={styles.cards}>
           {collections.map(c => (
             <Link key={c.category} href={c.href} className={styles.card}>
@@ -56,8 +56,8 @@ export default function HomePage() {
       </section>
 
       <section className={`${styles.section} ${styles.featured}`}>
-        <p className={styles.eyebrow}>The edit</p>
-        <h2>Styles to know.</h2>
+        <h2>The Sole Edit</h2>
+        <p className={styles.editIntro}>A handpicked lineup of pairs you'll want on repeat.</p>
         <FeaturedStyles items={picks.map(({ product, label }) => ({
           sku: product.sku, label, name: product.style_name, tile: <ProductTile product={product} />,
         }))} />
