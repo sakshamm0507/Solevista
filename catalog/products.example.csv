@@ -1,0 +1,7 @@
+model,name,category,colour,colour_family,material,sole,construction,price,mrp,description,released,widths,sole_mm,lining,last_name,last_code,tannery,break_in,patina,care
+# Required: model name category colour colour_family material sole price description. Everything after that is optional — leave blank.
+# model is also the photo folder name: public/photography/<model>/   ·   price and mrp are whole rupees   ·   released is YYYY-MM-DD
+# Valid values for category / colour_family / material / sole / construction are listed in catalog/README.md. Run: npm run catalog:check
+SV-401,Ashdown cap-toe oxford,men-formals,Black,black,full_grain_calf,leather,goodyear_welt,4999,5999,"A single seam across the toe, a closed throat, and a waist cut close enough that the sole is visible from above.",2026-02-14,D|E|F,6,Full calf lining,Cavendish,3421,"Tannerie d'Annonay, France","Three to four wears. The heel will feel snug before the insole cork takes your print.","Holds a mirror on the toe cap. Expect a deep charcoal cast through the vamp after a year.",
+SV-W104,Rosalind block heel,women-heels,Oxblood,oxblood,suede,tpr,cemented,2499,2999,"A 60mm block set slightly forward of the heel seat, so the weight lands under the bone rather than behind it.",2026-04-16,,,,,,,,,
+SV-K701,Splash thong,kids-flip-flop,Yellow,yellow,eva,eva,moulded,349,,"A soft post and a shallow footbed, sized for small feet rather than scaled down from an adult pair.",2026-03-16,,,,,,,,,

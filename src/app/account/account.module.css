@@ -1,0 +1,45 @@
+.header { padding-top: var(--space-6); padding-bottom: var(--space-6); max-width: 64ch; }
+.intro { color: var(--ink-secondary); margin-top: var(--space-4); }
+.signInBlock { padding-bottom: var(--space-9); }
+
+.columns {
+  display: grid;
+  gap: var(--space-8);
+  padding-bottom: var(--space-8);
+}
+@media (min-width: 1024px) {
+  .columns { grid-template-columns: 5fr 7fr; gap: var(--space-9); }
+}
+
+.sectionHead {
+  display: block;
+  padding-bottom: var(--space-4);
+  margin-bottom: var(--space-5);
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.enquiries { display: flex; flex-direction: column; }
+.enquiry { padding-block: var(--space-5); border-bottom: 1px solid var(--rule); }
+.enquiry:first-child { padding-top: 0; }
+.enquiryHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-1);
+}
+.items { margin-top: var(--space-3); display: flex; flex-direction: column; gap: var(--space-2); }
+.items li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  color: var(--ink-secondary);
+}
+.itemPrice { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.footNote { color: var(--ink-secondary); padding-bottom: var(--space-8); }
+.link { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+
+.listBlock { padding-bottom: var(--space-9); }
+.threadBlock { padding-bottom: var(--space-9); max-width: 760px; }
+.moreLink { margin-top: var(--space-5); font-size: var(--spec-size); }

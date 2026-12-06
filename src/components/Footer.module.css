@@ -1,0 +1,82 @@
+.footer {
+  border-top: 1px solid var(--rule-strong);
+  background: var(--sheet);
+  padding-bottom: var(--space-6);
+  margin-top: var(--section-gap);
+}
+
+.imprint {
+  display: grid;
+  place-items: center;
+  padding-block: clamp(28px, 4vw, 56px);
+  background: var(--accent);
+  background-image: var(--packaging-stripe);
+  background-size: 1200px 6px;
+  background-repeat: repeat-x;
+}
+.imprint:focus-visible { outline-color: var(--canvas); outline-offset: -5px; }
+.footerWordmark {
+  width: clamp(180px, 24vw, 350px);
+  aspect-ratio: 1458 / 188;
+  background: var(--canvas);
+  mask: url('/brand/wordmark.png') center / contain no-repeat;
+}
+.columns {
+  padding-top: var(--space-7);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+}
+@media (min-width: 640px) {
+  .columns {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-7) var(--gutter);
+  }
+}
+@media (min-width: 1024px) {
+  .columns { grid-template-columns: repeat(4, 1fr); }
+}
+
+.column {
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: var(--space-4);
+}
+@media (min-width: 640px) {
+  .column { border-bottom: 0; padding-bottom: 0; }
+}
+
+.heading {
+  display: block;
+  padding-block: var(--space-3);
+  cursor: pointer;
+  list-style: none;
+  color: var(--ink-secondary);
+}
+.heading::-webkit-details-marker { display: none; }
+@media (min-width: 640px) {
+  .heading { cursor: default; pointer-events: none; padding-top: 0; }
+}
+
+.list { display: flex; flex-direction: column; }
+
+.link {
+  display: inline-block;
+  padding-block: var(--space-2);
+  font-size: var(--spec-size);
+  color: var(--ink-secondary);
+  transition: color var(--dur-micro) var(--ease-standard);
+}
+.link:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+
+.base {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-6);
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: var(--space-8);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--rule);
+}
+.fine { font-size: var(--spec-size); color: var(--ink-secondary); }
+.legal { display: flex; flex-wrap: wrap; gap: var(--space-5); }

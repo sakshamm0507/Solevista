@@ -1,0 +1,14 @@
+.plate {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: var(--plate-2);
+  border-radius: var(--radius-flat);
+}
+.img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

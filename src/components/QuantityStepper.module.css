@@ -1,0 +1,24 @@
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-ui);
+}
+.btn {
+  width: var(--tap-min);
+  height: 36px;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  font-size: 15px;
+}
+.btn:disabled { color: var(--ink-muted); cursor: not-allowed; }
+.value {
+  min-width: 28px;
+  text-align: center;
+  font-size: var(--spec-size);
+  font-variant-numeric: tabular-nums;
+  border-inline: 1px solid var(--rule);
+  height: 36px;
+  line-height: 36px;
+}

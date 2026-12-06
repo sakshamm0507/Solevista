@@ -1,0 +1,62 @@
+.figure {
+  margin: 0;
+  width: 100%;
+}
+.svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Hairline weight in --ink. Nothing filled, nothing shaded. */
+.layer path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+/* Layers relevant to this construction in --accent, the rest at 30%. */
+.on path { stroke: var(--accent); }
+.off { opacity: 0.3; }
+
+.stitch { stroke-dasharray: 4 4; }
+.hatch { opacity: 0.5; }
+
+.ground {
+  stroke: var(--rule-strong);
+  stroke-width: 1;
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Numerals sit on hairlines; knock the line out behind them. */
+.knockout { fill: var(--canvas); stroke: none; }
+
+.keys text {
+  font-family: var(--family-ui);
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+  fill: var(--ink-secondary);
+}
+/* Text is never dimmed — every label stays at --ink-secondary or darker, per
+   section 12. Active layers are distinguished by colour AND by the
+   visually-hidden note on inactive rows, never by colour alone. */
+.keyOn text { fill: var(--accent); }
+.keyOff text { fill: var(--ink-secondary); }
+.keyOff .leader { opacity: 0.3; }
+
+.leader {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  opacity: 0.4;
+  vector-effect: non-scaling-stroke;
+}
+.keyOn .leader { stroke: var(--accent); }
+.keyOff .leader { stroke: var(--ink); }
+
+/* SVG has no clip-path escape hatch that works everywhere; zero font-size keeps
+   the note out of the drawing while leaving it in the accessibility tree. */
+.srOnly { font-size: 0; }

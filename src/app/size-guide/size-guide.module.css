@@ -1,0 +1,16 @@
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--spec-size);
+  font-variant-numeric: tabular-nums;
+}
+.table th {
+  text-align: left;
+  font-weight: var(--weight-regular);
+  color: var(--ink-secondary);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-track);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--rule-strong);
+}
+.table td { padding-block: var(--space-3); border-bottom: 1px solid var(--rule); }

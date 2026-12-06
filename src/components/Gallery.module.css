@@ -1,0 +1,59 @@
+.gallery { position: relative; }
+
+/* Mobile: full-bleed swipe. Breaks the page margin deliberately. */
+.scroller {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  width: 100vw;
+  margin-left: calc(var(--page-margin) * -1);
+  gap: 1px;
+}
+.scroller::-webkit-scrollbar { display: none; }
+.scroller > * {
+  flex: 0 0 100vw;
+  scroll-snap-align: start;
+}
+
+@media (min-width: 1024px) {
+  /* Desktop: stacked vertical column, no thumbnails. */
+  .scroller {
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
+    width: auto;
+    margin-left: 0;
+    gap: var(--space-2);
+  }
+  .scroller > * { flex: none; }
+}
+
+/* Eight 44px dots plus gaps overflow a 390px viewport, so they share the row
+   evenly instead. Height stays at the 44px tap minimum. */
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-2);
+  padding-block: var(--space-4);
+  padding-inline: var(--page-margin);
+}
+@media (min-width: 1024px) { .dots { display: none; } }
+
+.dot {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: var(--tap-min);
+  height: var(--tap-min);
+  display: grid;
+  place-items: center;
+}
+.dot::after {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--rule-strong);
+  transition: background-color var(--dur-micro) var(--ease-standard);
+}
+.dotOn::after { background: var(--ink); }

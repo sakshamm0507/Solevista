@@ -1,0 +1,25 @@
+.wrap { max-width: 420px; }
+.wrap:not(.compact) { background: var(--sheet); border: 1px solid var(--rule); border-top: 3px solid var(--accent); padding: clamp(20px, 3vw, 36px); }
+.compact { max-width: none; }
+.form { display: flex; flex-direction: column; gap: var(--space-5); }
+
+.code {
+  font-size: 21px;
+  letter-spacing: 0.32em;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.devHint {
+  font-size: var(--spec-size);
+  line-height: var(--spec-lh);
+  color: var(--ink-secondary);
+  background: var(--plate-1);
+  border-left: 2px solid var(--low-stock);
+  padding: var(--space-4);
+}
+.devCode {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.14em;
+  color: var(--ink);
+}
