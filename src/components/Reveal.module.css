@@ -1,0 +1,6 @@
+.reveal { opacity: 1; transform: none; transition: opacity 450ms ease-out, transform 450ms ease-out; }
+.waiting { opacity: 0; transform: translateY(16px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .waiting { opacity: 1; transform: none; transition: none; }
+}

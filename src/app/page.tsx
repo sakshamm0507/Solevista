@@ -1,6 +1,7 @@
 ﻿import Image from 'next/image';
 import Link from 'next/link';
 import { ProductTile } from '@/components/ProductTile.tsx';
+import { Reveal } from '@/components/Reveal.tsx';
 import { newArrivals, productsIn } from '@/lib/catalog.ts';
 import { FeaturedStyles } from './FeaturedStyles.tsx';
 import styles from './home.module.css';
@@ -40,8 +41,11 @@ export default function HomePage() {
       </nav>
 
       <section id="collections" className={styles.section}>
-        <p className={styles.eyebrow}>The collection</p>
-        <h2>What's your shoe story</h2>
+        <Reveal>
+          <p className={styles.eyebrow}>The collection</p>
+          <h2>What's your shoe story</h2>
+        </Reveal>
+        <p className={styles.swipeHint}>Swipe to explore the collection <span aria-hidden="true">→</span></p>
         <div className={styles.cards}>
           {collections.map(c => (
             <Link key={c.category} href={c.href} className={styles.card}>
@@ -56,8 +60,10 @@ export default function HomePage() {
       </section>
 
       <section className={`${styles.section} ${styles.featured}`}>
-        <h2>The Sole Edit</h2>
-        <p className={styles.editIntro}>A handpicked lineup of pairs you'll want on repeat.</p>
+        <Reveal>
+          <h2>The Sole Edit</h2>
+          <p className={styles.editIntro}>A handpicked lineup of pairs you'll want on repeat.</p>
+        </Reveal>
         <FeaturedStyles items={picks.map(({ product, label }) => ({
           sku: product.sku, label, name: product.style_name, tile: <ProductTile product={product} />,
         }))} />
@@ -68,12 +74,12 @@ export default function HomePage() {
         <div className={styles.visual}>
           <Image src="/homepage/story.jpg" alt="Sneakers worn with denim" fill sizes="(max-width: 650px) 100vw, 50vw" />
         </div>
-        <div className={styles.storyCopy}>
+        <Reveal className={styles.storyCopy}>
           <p className={styles.eyebrow}>The Solevista way</p>
           <h2>Good shoes take you places.</h2>
           <p>We believe getting dressed should feel as good as going somewhere. Our collection brings together easy comfort and understated style.</p>
           <Link className={styles.textLink} href="/about">Our story ↗</Link>
-        </div>
+        </Reveal>
       </section>
     </div>
   );
