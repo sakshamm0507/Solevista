@@ -7,6 +7,7 @@ import { Masthead } from '@/components/Masthead.tsx';
 import { Toast } from '@/components/Toast.tsx';
 import '@/styles/tokens.css';
 import '@/styles/base.css';
+import '@/styles/tailwind.css';
 
 /* Two families, two weights, latin subset, woff2, swap. Four files total —
    the whole font budget from section 13. next/font preloads both. */

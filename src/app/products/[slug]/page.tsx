@@ -6,6 +6,7 @@ import { ConstructionDiagram, CONSTRUCTION_NOTE } from '@/components/Constructio
 import { EnquirePanel, type PanelVariant } from '@/components/EnquirePanel.tsx';
 import { Gallery } from '@/components/Gallery.tsx';
 import { Photo } from '@/components/Photo.tsx';
+import { FlipGallery } from '@/components/ui/flip-gallery.tsx';
 import { ProductGrid } from '@/components/ProductGrid.tsx';
 import { SectionHead } from '@/components/SectionHead.tsx';
 import { SpecTable } from '@/components/SpecTable.tsx';
@@ -123,16 +124,25 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         </div>
 
         <div className={styles.gallery}>
-          <Gallery count={gallery.images.length} sentinelId={GALLERY_SENTINEL}>
-            {gallery.images.map((image, i) => (
-              <Photo
-                key={image.role}
-                image={image}
-                sizes={PDP_SIZES}
-                priority={i === 0}
+          <div id={GALLERY_SENTINEL}>
+            {gallery.images.length > 1 ? (
+              <FlipGallery
+                key={product.sku}
+                items={gallery.images.map((image) => ({
+                  src: image.src,
+                  alt: image.alt,
+                  title: image.role.split('_').map((word) => word[0].toUpperCase() + word.slice(1)).join(' '),
+                  note: product.style_name,
+                }))}
               />
-            ))}
-          </Gallery>
+            ) : (
+              <Gallery count={gallery.images.length}>
+                {gallery.images.map((image, i) => (
+                  <Photo key={image.role} image={image} sizes={PDP_SIZES} priority={i === 0} />
+                ))}
+              </Gallery>
+            )}
+          </div>
           {gallery.photographed > 0 && gallery.photographed < 8 && (
             <p className={`t-spec ${styles.photoNote}`}>
               {gallery.photographed} {gallery.photographed === 1 ? 'photograph' : 'photographs'} of
