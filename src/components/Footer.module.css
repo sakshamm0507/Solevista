@@ -5,22 +5,6 @@
   margin-top: var(--section-gap);
 }
 
-.imprint {
-  display: grid;
-  place-items: center;
-  padding-block: clamp(28px, 4vw, 56px);
-  background: var(--accent);
-  background-image: var(--packaging-stripe);
-  background-size: 1200px 6px;
-  background-repeat: repeat-x;
-}
-.imprint:focus-visible { outline-color: var(--canvas); outline-offset: -5px; }
-.footerWordmark {
-  width: clamp(180px, 24vw, 350px);
-  aspect-ratio: 1458 / 188;
-  background: var(--canvas);
-  mask: url('/brand/wordmark.png') center / contain no-repeat;
-}
 .columns {
   padding-top: var(--space-7);
   display: grid;

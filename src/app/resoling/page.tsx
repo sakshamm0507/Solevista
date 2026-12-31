@@ -2,12 +2,12 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Breadcrumb } from '@/components/Breadcrumb.tsx';
 import { ConstructionDiagram } from '@/components/ConstructionDiagram.tsx';
-import { PRODUCTS } from '@/lib/catalog.ts';
+import { PRODUCTS, SOURCE } from '@/lib/catalog.ts';
 import styles from '../editorial.module.css';
 
 export const metadata: Metadata = {
   title: 'Resoling and repair',
-  description: 'What gets replaced, what survives, what it costs and how long it takes.',
+  description: 'Ask Solevista whether a footwear article can be repaired.',
 };
 
 const STAGES = [
@@ -18,6 +18,15 @@ const STAGES = [
 ];
 
 export default function ResolingPage() {
+  if (SOURCE.origin === 'csv') return (
+    <div className="container">
+      <header className={styles.header}>
+        <Breadcrumb trail={[{ href: '/', label: 'Home' }, { label: 'Repair enquiries' }]} />
+        <h1 className="t-display-1">Ask us about repairs.</h1>
+        <p className={`t-body ${styles.lede}`}>Repair options depend on the article and its condition. Send the article number and photos of the sole and upper to <a href="mailto:solevista@gmail.com">solevista@gmail.com</a> so we can advise you.</p>
+      </header>
+    </div>
+  );
   const resoleable = PRODUCTS.filter((p) => p.resoleable).length;
 
   return (

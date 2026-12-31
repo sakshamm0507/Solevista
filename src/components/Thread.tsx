@@ -35,12 +35,6 @@ interface Props {
 
 const POLL_MS = 12_000;
 
-function money(minor: number, currency: string) {
-  return new Intl.NumberFormat(currency === 'INR' ? 'en-IN' : 'en-GB', {
-    style: 'currency', currency, minimumFractionDigits: minor % 100 === 0 ? 0 : 2,
-  }).format(minor / 100);
-}
-
 function when(iso: string) {
   return new Date(iso).toLocaleString('en-GB', {
     day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit',
@@ -184,8 +178,6 @@ export function Thread({ conversation, initialMessages, you, brand, counterpartN
 }
 
 function CartCard({ lines }: { lines: EnquiryLine[] }) {
-  const total = lines.reduce((sum, l) => sum + l.price * l.pairs, 0);
-  const currency = lines[0]?.currency ?? 'GBP';
   return (
     <div className={styles.cart}>
       <p className="t-label">Cart sent</p>
@@ -201,14 +193,9 @@ function CartCard({ lines }: { lines: EnquiryLine[] }) {
                 {l.pairs > 1 ? ` × ${l.pairs}` : ''}
               </span>
             </span>
-            <span className={styles.cartPrice}>{money(l.price * l.pairs, l.currency)}</span>
           </li>
         ))}
       </ul>
-      <p className={styles.cartTotal}>
-        <span className="t-label">Indicative total</span>
-        <span className={styles.cartPrice}>{money(total, currency)}</span>
-      </p>
     </div>
   );
 }

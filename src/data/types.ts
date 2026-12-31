@@ -18,6 +18,7 @@ export type Construction =
   | 'cemented' | 'vulcanised' | 'direct_injection' | 'strobel' | 'moulded';
 
 export type UpperMaterial =
+  | 'unknown'
   /* leathers */
   | 'full_grain_calf' | 'shell_cordovan' | 'museum_calf' | 'suede' | 'nubuck'
   | 'pull_up' | 'scotch_grain' | 'patent'
@@ -26,7 +27,7 @@ export type UpperMaterial =
   | 'rubber' | 'eva' | 'jute' | 'velvet';
 
 export type SoleMaterial =
-  | 'leather' | 'dainite' | 'crepe' | 'commando' | 'rubber'
+  | 'unknown' | 'leather' | 'dainite' | 'crepe' | 'commando' | 'rubber'
   | 'eva' | 'phylon' | 'tpr' | 'pu' | 'cork';
 
 export type ColorFamily =
@@ -76,6 +77,7 @@ export interface ProductImage {
 
 export interface Product {
   sku: string;
+  photo_folder: string;
   slug: string;
   style_name: string;
   style_code: string;
@@ -83,6 +85,7 @@ export interface Product {
   department: Department;
   /** Category slug, e.g. 'men-formals'. */
   category: string;
+  also_categories: string[];
   size_profile: SizeProfile;
 
   /* Construction. Null where the question does not apply. */
@@ -92,7 +95,7 @@ export interface Product {
   sole_material: SoleMaterial;
   sole_thickness_mm: number | null;
   welt_stitch_visible: boolean | null;
-  resoleable: boolean;
+  resoleable: boolean | null;
 
   /* Lasts and tanneries are a bench-made concern only. */
   last_name: string | null;
@@ -103,7 +106,7 @@ export interface Product {
   color_family: ColorFamily;
   swatch_image_ref: string;
 
-  country_of_make: string;
+  country_of_make: string | null;
   /** Empty when the style is cut on a single standard fitting. */
   width_fittings: WidthFitting[];
   sizes: SizeRow[];

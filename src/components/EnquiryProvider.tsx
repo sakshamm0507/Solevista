@@ -10,8 +10,8 @@ import type { EnquiryLine } from '@/lib/enquiry-message.ts';
 
 const STORAGE_KEY = 'sv_enquiry_v1';
 
-export function lineKey(l: Pick<EnquiryLine, 'sku' | 'size_uk' | 'width'>): string {
-  return `${l.sku}|${l.size_uk ?? '-'}|${l.width ?? '-'}`;
+export function lineKey(l: Pick<EnquiryLine, 'sku' | 'size_uk' | 'color_name'>): string {
+  return `${l.sku}|${l.size_uk ?? '-'}|${l.color_name ?? '-'}`;
 }
 
 interface ToastState { id: number; message: string; action?: { label: string; href: string } }
@@ -55,7 +55,17 @@ export function EnquiryProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) setLines(JSON.parse(raw) as EnquiryLine[]);
+      if (raw) {
+        const restored = JSON.parse(raw) as EnquiryLine[];
+        const bySize = new Map<string, EnquiryLine>();
+        for (const line of restored) {
+          const clean = { ...line, width: null };
+          const key = lineKey(clean);
+          const previous = bySize.get(key);
+          bySize.set(key, previous ? { ...clean, pairs: previous.pairs + clean.pairs } : clean);
+        }
+        setLines([...bySize.values()]);
+      }
     } catch { /* corrupt payload — start empty */ }
     setReady(true);
   }, []);

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { Breadcrumb } from '@/components/Breadcrumb.tsx';
 import { SpecTable } from '@/components/SpecTable.tsx';
-import { PRODUCTS } from '@/lib/catalog.ts';
+import { PRODUCTS, SOURCE } from '@/lib/catalog.ts';
 import { WIDTH_LABEL } from '@/lib/format.ts';
 import { runFor } from '@/data/sizing.ts';
 import type { SizeProfile, WidthFitting } from '@/data/types.ts';
@@ -10,7 +10,7 @@ import table from './size-guide.module.css';
 
 export const metadata: Metadata = {
   title: 'Size and fit',
-  description: 'UK, US and EU conversions for men, women, kids and sports, plus width fittings and how each last runs.',
+  description: 'Find the UK sizes listed for Solevista footwear and ask us for fit advice.',
 };
 
 const LASTS = [...new Map(PRODUCTS.filter((p) => p.last_code).map((p) => [p.last_code, p])).values()];
@@ -30,6 +30,16 @@ const FIT_NOTES: Record<string, string> = {
 };
 
 export default function SizeGuidePage() {
+  if (SOURCE.origin === 'csv') return (
+    <div className="container">
+      <header className={styles.header}>
+        <Breadcrumb trail={[{ href: '/', label: 'Home' }, { label: 'Size and fit' }]} />
+        <h1 className="t-display-1">Find your size.</h1>
+        <p className={`t-body ${styles.lede}`}>The current articles list UK sizes 6, 7, 8, 9 and 10. Select a size on the product page, or leave it open and ask us about fit in your enquiry.</p>
+        <p className={`t-body ${styles.lede}`}>For larger sizes 11–16, special prices apply. Contact us with the article number and size you need.</p>
+      </header>
+    </div>
+  );
   const widthsUsed = [...new Set(PRODUCTS.flatMap((p) => p.width_fittings))] as WidthFitting[];
 
   return (

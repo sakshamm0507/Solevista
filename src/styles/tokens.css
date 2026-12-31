@@ -2,11 +2,11 @@
 
 :root {
   /* ── Surfaces ─────────────────────────────────────────────────────────── */
-  --canvas:            #FDFCE5;
-  --plate-1:           #F0EBE3;
-  --plate-2:           #EDE8E0;
-  --plate-3:           #E8E2D8;
-  --sheet:             #FFFEF2;
+  --canvas:            #fff9df;
+  --plate-1:           var(--canvas);
+  --plate-2:           var(--canvas);
+  --plate-3:           var(--canvas);
+  --sheet:             var(--canvas);
   --scrim:             rgba(33, 29, 26, 0.32);
 
   /* ── Ink ──────────────────────────────────────────────────────────────── */
@@ -20,7 +20,6 @@
   --rule-strong:       #C8BFA2;
 
   /* ── Accent (oxblood — sampled from shell cordovan colour 8) ──────────── */
-  --packaging-stripe: repeating-linear-gradient(90deg, var(--accent) 0 15px, #B98282 15px 20px);
   --press-rule: 3px double var(--rule-strong);
   --accent:            #451322;
   --accent-hover:      #320D18;

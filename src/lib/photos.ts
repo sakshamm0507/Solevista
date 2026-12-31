@@ -26,7 +26,7 @@ const IS_DEV = process.env.NODE_ENV !== 'production';
 
 export interface ResolvedImage {
   src: string;
-  role: ImageRole;
+  role: string;
   alt: string;
   /** true when this is a generated plate, not real photography */
   placeholder: boolean;
@@ -62,18 +62,19 @@ function roleFromFilename(name: string): ImageRole | null {
   return (IMAGE_ROLE_SEQUENCE as string[]).includes(stem) ? (stem as ImageRole) : null;
 }
 
-interface ScanResult { byRole: Map<ImageRole, string>; loose: string[] }
+interface ScanResult { byRole: Map<ImageRole, string>; extras: string[] }
 
 const scanCache = new Map<string, ScanResult>();
 
-function scanSku(sku: string): ScanResult {
+function scanSku(sku: string, photoFolder = `/photography/${sku}`): ScanResult {
   if (!IS_DEV) {
     const hit = scanCache.get(sku);
     if (hit) return hit;
   }
   const byRole = new Map<ImageRole, string>();
   const loose: string[] = [];
-  const dir = path.join(PHOTO_ROOT, sku);
+  const folderName = photoFolder.replace(/^\/photography\//, '').replace(/\/$/, '');
+  const dir = path.join(PHOTO_ROOT, folderName);
 
   let entries: string[] = [];
   try {
@@ -90,29 +91,44 @@ function scanSku(sku: string): ScanResult {
     else loose.push(file);
   }
 
-  // Unrecognised filenames fill the remaining roles in the fixed sequence order.
-  for (const file of loose) {
-    const free = IMAGE_ROLE_SEQUENCE.find((r) => !byRole.has(r));
-    if (!free) break;
-    byRole.set(free, file);
+  // A folder of loose files still works; named photo sets keep their additional
+  // angles instead of mislabelling them as a sole or stitching close-up.
+  if (byRole.size === 0) {
+    for (const file of loose) {
+      const free = IMAGE_ROLE_SEQUENCE.find((r) => !byRole.has(r));
+      if (!free) break;
+      byRole.set(free, file);
+    }
   }
 
-  const result = { byRole, loose };
+  const extras = loose.filter((file) => ![...byRole.values()].includes(file));
+  const result = { byRole, extras };
   scanCache.set(sku, result);
   return result;
 }
 
 export function resolveGallery(product: Product): ResolvedGallery {
-  const { byRole } = scanSku(product.sku);
+  const { byRole, extras } = scanSku(product.sku, product.photo_folder);
   const altFor = new Map(product.images.map((i) => [i.role, i.alt]));
 
-  const present: ResolvedImage[] = IMAGE_ROLE_SEQUENCE.filter((r) => byRole.has(r)).map((role) => ({
-    src: `/photography/${encodeURIComponent(product.sku)}/${encodeURIComponent(byRole.get(role)!)}`,
+  const named: ResolvedImage[] = IMAGE_ROLE_SEQUENCE.filter((r) => byRole.has(r)).map((role) => ({
+    src: `${product.photo_folder}/${encodeURIComponent(byRole.get(role)!)}`,
     role,
     alt: altFor.get(role) ?? product.style_name,
     placeholder: false,
     ratio: ratioFor(role),
   }));
+  const additional: ResolvedImage[] = extras.map((file) => ({
+    src: `${product.photo_folder}/${encodeURIComponent(file)}`,
+    role: file.replace(/\.[^.]+$/, '').replace(/^\d+[-_. ]*/, '').replace(/-/g, ' '),
+    alt: `${product.style_name}, ${file.replace(/\.[^.]+$/, '').replace(/^\d+[-_. ]*/, '').replace(/-/g, ' ')}`,
+    placeholder: false,
+    ratio: '4/5',
+  }));
+  const present = [...named, ...additional].sort((a, b) => {
+    const number = (src: string) => Number(decodeURIComponent(src.split('/').at(-1) ?? '').match(/^\d+/)?.[0] ?? 999);
+    return number(a.src) - number(b.src);
+  });
 
   const missing = IMAGE_ROLE_SEQUENCE.filter((r) => !byRole.has(r));
 
@@ -139,12 +155,12 @@ export function resolveGallery(product: Product): ResolvedGallery {
 }
 
 export function swatchSrc(product: Product): string {
-  const { byRole } = scanSku(product.sku);
+  const { byRole } = scanSku(product.sku, product.photo_folder);
   // A real 48px crop of the grain macro is the correct swatch. Fall back to the
   // generated plate — never a CSS colour chip.
   const grain = byRole.get('grain_macro');
   return grain
-    ? `/photography/${encodeURIComponent(product.sku)}/${encodeURIComponent(grain)}`
+    ? `${product.photo_folder}/${encodeURIComponent(grain)}`
     : `/api/swatch/${product.sku}`;
 }
 

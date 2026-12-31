@@ -1,7 +1,7 @@
 import { db, nowIso, queryAll, queryOne, uid } from './db.ts';
 import { sendEmail } from './email.ts';
 import { sendWhatsAppText, isWhatsAppConfigured } from './whatsapp.ts';
-import { composeEnquiryText, enquiryTotal, type EnquiryContact, type EnquiryLine } from './enquiry-message.ts';
+import { composeEnquiryText, type EnquiryContact, type EnquiryLine } from './enquiry-message.ts';
 
 export interface StoredEnquiry {
   id: string;
@@ -81,7 +81,6 @@ export async function dispatchEnquiry(
 ): Promise<Record<string, unknown>> {
   const brand = process.env.BRAND_NAME || 'Solevista';
   const body = composeEnquiryText(lines, contact, enquiry.reference, brand);
-  const total = enquiryTotal(lines);
   const receipt: Record<string, unknown> = {};
 
   const site = process.env.SITE_URL || 'http://localhost:3000';
@@ -94,9 +93,7 @@ export async function dispatchEnquiry(
     '',
     body,
     '',
-    `Items: ${lines.length} · Total: ${new Intl.NumberFormat('en-GB', {
-      style: 'currency', currency: total.currency, minimumFractionDigits: 0,
-    }).format(total.minor / 100)}`,
+    `Items: ${lines.length}`,
     `Received: ${enquiry.created_at}`,
     threadNote,
   ].join('\n');

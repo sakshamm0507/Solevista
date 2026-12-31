@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "project": {
+    "name": "solevista",
+    "productType": "footwear storefront",
+    "stack": [
+      "nextjs",
+      "react",
+      "tailwind-v4"
+    ]
+  },
+  "sources": {
+    "tokens": [],
+    "components": [
+      "src/components/ui"
+    ],
+    "assets": [
+      "public/brand"
+    ],
+    "instructions": [
+      "AGENTS.md",
+      "CLAUDE.md"
+    ]
+  },
+  "design": {
+    "colorMode": "light",
+    "colors": {
+      "canvas": "#fff9df",
+      "accent": "#451322"
+    },
+    "typography": {
+      "ui": "Inter",
+      "display": "Newsreader"
+    },
+    "spacing": {},
+    "radius": {},
+    "shadows": {},
+    "motion": {},
+    "density": "unknown"
+  },
+  "components": {
+    "installed": [
+      "flip-gallery"
+    ],
+    "preferredPrimitives": [],
+    "patterns": []
+  },
+  "constraints": {
+    "must": ["Preserve Solevista's cream and burgundy palette", "Respect prefers-reduced-motion"],
+    "avoid": ["Scroll hijacking", "Parallax on narrow screens"]
+  },
+  "decisions": [
+    {
+      "choice": "Scroll-linked parallax inside homepage photography only",
+      "reason": "Adds depth while keeping the existing layout, copy, product tiles, and native scrolling",
+      "reference": "https://21st.dev/@pulkitxm/components/parallax-image"
+    },
+    {
+      "choice": "Use the existing 21st components across the storefront",
+      "reason": "The user chose the already installed components for the current page fixes. The shared footer appears on every route, and the product gallery is reserved for real photography."
+    }
+  ],
+  "evidence": [
+    {
+      "fact": "components.installed",
+      "source": "src/components/ui"
+    },
+    {
+      "fact": "project.instructions",
+      "source": "AGENTS.md"
+    },
+    {
+      "fact": "project.instructions",
+      "source": "CLAUDE.md"
+    },
+    {
+      "fact": "project.stack:nextjs",
+      "source": "package.json"
+    },
+    {
+      "fact": "project.stack:react",
+      "source": "package.json"
+    },
+    {
+      "fact": "project.stack:tailwind-v4",
+      "source": "package.json"
+    }
+  ],
+  "generatedAt": "2026-12-08T09:41:19.845Z"
+}

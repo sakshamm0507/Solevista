@@ -21,16 +21,6 @@ export interface EnquiryContact {
   message?: string | null;
 }
 
-const MAX_LINES_IN_MESSAGE = 12;
-
-function money(minor: number, currency: string): string {
-  return new Intl.NumberFormat(currency === 'INR' ? 'en-IN' : 'en-GB', {
-    style: 'currency',
-    currency,
-    minimumFractionDigits: minor % 100 === 0 ? 0 : 2,
-  }).format(minor / 100);
-}
-
 /** Short, human-quotable reference. Generated client-side so the deep link and
     the stored record carry the same code. */
 export function newReference(): string {
@@ -48,27 +38,16 @@ export function composeEnquiryText(
   reference: string,
   brand = 'Solevista',
 ): string {
-  const shown = lines.slice(0, MAX_LINES_IN_MESSAGE);
-  const out: string[] = [`Hello ${brand} — enquiry ${reference}`, ''];
+  const out: string[] = [`Hello ${brand},`, '', `I am ${contact.name?.trim() || 'a customer'}.`, `I am enquiring about these articles (reference ${reference}):`, ''];
 
-  for (const l of shown) {
-    out.push(`${l.pairs} × ${l.style_name} — ${l.color_name}`);
-    const spec = [
-      l.size_uk ? `UK ${l.size_uk}` : 'size to confirm',
-      l.width ? `width ${l.width}` : null,
-      money(l.price, l.currency),
-      l.sku,
-    ].filter((v): v is string => v !== null);
-    out.push(`   ${spec.join(' · ')}`);
+  for (const l of lines) {
+    out.push(`Article: ${l.sku} — ${l.style_name}${l.color_name ? ` (${l.color_name})` : ''}`);
+    out.push(`Size: ${l.size_uk ? `UK ${l.size_uk}` : 'to confirm'}`);
+    out.push(`Quantity: ${l.pairs} ${l.pairs === 1 ? 'pair' : 'pairs'}`);
     out.push('');
   }
 
-  if (lines.length > shown.length) {
-    out.push(`…and ${lines.length - shown.length} more styles.`, '');
-  }
-
   const who = [
-    contact.name ? `Name: ${contact.name}` : null,
     contact.phone ? `Phone: ${contact.phone}` : null,
     contact.email ? `Email: ${contact.email}` : null,
   ].filter((v): v is string => v !== null);
@@ -78,11 +57,4 @@ export function composeEnquiryText(
 
   out.push('Please confirm availability and delivery.');
   return out.join('\n');
-}
-
-export function enquiryTotal(lines: EnquiryLine[]): { minor: number; currency: string } {
-  return {
-    minor: lines.reduce((sum, l) => sum + l.price * l.pairs, 0),
-    currency: lines[0]?.currency ?? 'INR',
-  };
 }

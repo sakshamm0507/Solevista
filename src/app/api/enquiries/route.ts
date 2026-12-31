@@ -42,6 +42,10 @@ export async function POST(req: Request) {
   for (const raw of body.lines) {
     const product = PRODUCTS.find((p) => p.sku === raw.sku);
     if (!product) continue;
+    const availableColors = product.color_name.split(',').map((color) => color.trim());
+    const selectedColor = typeof raw.color_name === 'string' && availableColors.includes(raw.color_name)
+      ? raw.color_name
+      : availableColors.length === 1 ? availableColors[0] : '';
     const width = product.width_fittings.includes(raw.width as never) ? raw.width : null;
     const sizeExists =
       typeof raw.size_uk === 'string' &&
@@ -50,7 +54,7 @@ export async function POST(req: Request) {
       sku: product.sku,
       slug: product.slug,
       style_name: product.style_name,
-      color_name: product.color_name,
+      color_name: selectedColor,
       size_uk: sizeExists ? raw.size_uk! : null,
       width,
       pairs: Math.min(9, Math.max(1, Math.trunc(Number(raw.pairs) || 1))),

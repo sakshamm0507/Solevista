@@ -37,7 +37,8 @@ export function Photo({ image, sizes, priority = false, className, ratio }: Prop
           fill
           sizes={sizes}
           quality={55}
-          priority={priority}
+          loading={priority ? 'eager' : 'lazy'}
+          fetchPriority={priority ? 'high' : undefined}
           className={styles.img}
         />
       )}

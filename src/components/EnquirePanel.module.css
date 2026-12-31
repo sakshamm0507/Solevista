@@ -1,30 +1,19 @@
 .panel { display: flex; flex-direction: column; gap: var(--space-5); }
 
-@media (min-width: 1024px) {
-  .panel {
-    position: sticky;
-    top: calc(var(--masthead-h-compact) + var(--space-6));
-    max-height: calc(100vh - var(--masthead-h-compact) - var(--space-8));
-    overflow-y: auto;
-    scrollbar-width: thin;
-  }
-}
-
-.price {
-  border-bottom: var(--press-rule);
-  padding-bottom: var(--space-4);
-  color: var(--ink-secondary);
-  margin-top: calc(var(--space-3) * -1);
-  display: flex;
-  gap: var(--space-3);
-  align-items: baseline;
-}
-.mrp { text-decoration: line-through; color: var(--ink-muted); }
-
 .description { color: var(--ink-secondary); max-width: 46ch; }
 
 .swatchBlock { display: flex; flex-direction: column; gap: var(--space-3); }
 .swatches { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.colorChoices { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.colorChoice {
+  min-height: var(--tap-min);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-ui);
+  color: var(--ink);
+}
+.colorChoice:hover { border-color: var(--ink); }
+.colorChoice[aria-pressed='true'] { background: var(--ink); color: var(--ink-inverse); border-color: var(--ink); }
 .swatch {
   display: block;
   width: 48px;
@@ -48,29 +37,13 @@
 }
 .sizeHead legend { margin-bottom: 0; }
 
-.segmented {
-  display: inline-flex;
-  border: 1px solid var(--rule);
-  border-radius: var(--radius-ui);
-  overflow: hidden;
-}
-.segment {
-  min-width: 56px;
-  min-height: var(--tap-min);
-  font-size: var(--spec-size);
-  color: var(--ink-secondary);
-  transition: background-color var(--dur-micro) var(--ease-standard),
-              color var(--dur-micro) var(--ease-standard);
-}
-.segment + .segment { border-left: 1px solid var(--rule); }
-.segment[aria-pressed='true'] { background: var(--ink); color: var(--ink-inverse); }
-
 /* Wrapping grid of 44×44 buttons. Never a select. */
 .sizes {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
 }
+.sizeNote { margin-top: var(--space-3); }
 .size {
   position: relative;
   width: var(--tap-min);
@@ -92,29 +65,9 @@
   border-color: var(--ink);
 }
 
-/* Sold out: diagonal strike plus aria-disabled plus a visually-hidden label.
-   Never reduced opacity alone. */
-.sizeOut { color: var(--sold-out); border-color: var(--rule); cursor: not-allowed; }
-.sizeOut::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to top right,
-    transparent calc(50% - 0.5px),
-    var(--rule-strong) calc(50% - 0.5px),
-    var(--rule-strong) calc(50% + 0.5px),
-    transparent calc(50% + 0.5px)
-  );
-}
-.sizeOut:hover { border-color: var(--rule); }
-
-.stock { min-height: 22px; }
 .actions { display: flex; flex-direction: column; gap: var(--space-3); }
 
 .delivery { color: var(--ink-secondary); }
-.inlineLink { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
-
 /* ── Sticky enquiry bar, mobile only ────────────────────────────────────── */
 .stickyBar {
   position: fixed;

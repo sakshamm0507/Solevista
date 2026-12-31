@@ -11,14 +11,16 @@ const PRIMARY = [
   { href: '/women', label: 'Women' },
   { href: '/kids', label: 'Kids' },
   { href: '/sports', label: 'Sports' },
+  { href: '/categories', label: 'Categories' },
   { href: '/shoes', label: 'Everything' },
 ];
 
 const SECONDARY = [
+  { href: '/categories', label: 'Categories' },
   { href: '/shoes', label: 'Everything' },
   { href: '/craft', label: 'Craft and construction' },
   { href: '/size-guide', label: 'Size and fit' },
-  { href: '/care', label: 'Leather care' },
+  { href: '/care', label: 'Footwear care' },
   { href: '/resoling', label: 'Resoling and repair' },
   { href: '/about', label: 'About' },
   { href: '/stockists', label: 'Stockists' },
@@ -27,7 +29,9 @@ const SECONDARY = [
   { href: '/cart', label: 'Cart' },
 ];
 
-export function Masthead({ brand }: { brand: string }) {
+export function Masthead({ brand, availableDepartments }: { brand: string; availableDepartments: string[] }) {
+  const primary = PRIMARY.filter((item) => !['/men', '/women', '/kids', '/sports'].includes(item.href)
+    || availableDepartments.includes(item.href.slice(1)));
   const [compact, setCompact] = useState(false);
   const [navOpen, setNavOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -100,7 +104,7 @@ export function Masthead({ brand }: { brand: string }) {
           </Link>
 
           <nav className={styles.primaryNav} aria-label="Primary">
-            {PRIMARY.map((item) => (
+            {primary.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
@@ -187,7 +191,7 @@ export function Masthead({ brand }: { brand: string }) {
           </button>
         </div>
         <ul className={styles.drawerList}>
-          {PRIMARY.map((item) => (
+          {primary.map((item) => (
             <li key={item.href}>
               <Link href={item.href} className={styles.drawerLinkMajor}>{item.label}</Link>
             </li>

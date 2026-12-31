@@ -81,55 +81,31 @@ is documented in `.env.example`.
 
 ## How enquiries work
 
-There is no checkout. Two entry points, both ending in a message:
+There is no checkout or sign-in requirement for an enquiry. Add products to the
+cart, choose sizes and quantities, then select Proceed. The customer enters a
+name and chooses WhatsApp or email. Both options prepare the same itemised
+message; the customer reviews it and presses Send in their chosen app.
 
 | Action | Where | What happens |
 |---|---|---|
-| **Enquire on WhatsApp** | product page, sticky mobile bar | Opens the customer's WhatsApp with the style, size, width, SKU and a reference pre-written. Records the enquiry server-side in the same request. |
-| **Add to enquiry list** | product page | Adds to the right-side drawer (the cart, repurposed). Multiple styles, quantities, a note, and a WhatsApp/email choice — then one message. |
+| **Add to cart** | product page, sticky mobile bar | Adds the article and selected size to the cart. |
+| **Proceed** | cart or cart drawer | Opens a prefilled WhatsApp message or email draft with all articles and quantities. |
 
 ### The delivery adapter
 
-The thread is the system of record; WhatsApp and email are mirrors of it.
-`src/lib/whatsapp.ts` and `src/lib/email.ts` are adapters with three tiers, and
-they upgrade purely by adding environment variables:
-
-1. **Deep link — always on, needs nothing.** `wa.me` opens the customer's own
-   WhatsApp addressed to `NEXT_PUBLIC_WHATSAPP_BUSINESS_NUMBER` (**+91 7007271093**)
-   with the message pre-written. This is the path that works today.
-2. **Email — on when `RESEND_API_KEY` is set.** Sales gets the enquiry; the
-   customer gets a copy. Resend's free tier, called over plain `fetch`, no SDK.
-3. **WhatsApp Cloud API — on when `WHATSAPP_ACCESS_TOKEN` and
-   `WHATSAPP_PHONE_NUMBER_ID` are set.** Login codes and enquiry notifications
-   are then sent server-side without the customer doing anything.
-
-With nothing configured, every send resolves to a **console delivery** — the
-message is printed to the server log — so the entire flow, login included, is
-exercisable locally.
-
-The `wa.me` window is opened **synchronously inside the click handler**, before
-the `POST` is awaited. Awaiting first puts it behind the popup blocker.
-
-### Why the reference is generated on the client
-
-`newReference()` runs in the browser so the deep-link text and the stored
-database row carry the same code (`SV-K7M2Q`). When the customer's WhatsApp
-message arrives, you can match it to the record even if they never filled in a
-name.
-
-### Server-side trust boundary
-
-`POST /api/enquiries` never trusts the client for price or product identity. It
-rebuilds every line from the catalog by SKU and keeps only the customer's own
-selections (size, width, quantity, note). Sending `{"price": 1}` stores the real
-£425.
+WhatsApp uses a `wa.me` link addressed to `NEXT_PUBLIC_WHATSAPP_BUSINESS_NUMBER`.
+Email uses a `mailto:` draft addressed to `EMAIL_TO_SALES` (default:
+`solevista@gmail.com`). Neither option sends automatically; the customer presses
+Send in their app. The site keeps the cart intact so the customer can retry or
+choose the other channel. PyWhatKit and a server-side email provider are not
+needed for this flow.
 
 ---
 
 ## Login
 
-Phone number + six-digit code over WhatsApp. No passwords. Required before any
-cart can be sent — see above.
+Phone number + six-digit code over WhatsApp. No passwords. This is optional for
+the cart enquiry flow.
 
 - Codes are HMAC-hashed, expire in 10 minutes, allow 5 wrong guesses, are
   rate-limited to 5 per hour per number with a 45-second resend cooldown.

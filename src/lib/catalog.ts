@@ -27,7 +27,7 @@ export function getDepartment(slug: string): DepartmentInfo | undefined {
 }
 
 export function productsIn(categorySlug: string): Product[] {
-  return PRODUCTS.filter((p) => p.category === categorySlug);
+  return PRODUCTS.filter((p) => p.category === categorySlug || p.also_categories.includes(categorySlug));
 }
 
 export function productsInDepartment(department: string): Product[] {
@@ -60,8 +60,6 @@ export type SortKey = 'featured' | 'newest' | 'price_asc' | 'price_desc' | 'name
 export const SORT_OPTIONS: { value: SortKey; label: string }[] = [
   { value: 'featured', label: 'Featured' },
   { value: 'newest', label: 'Newest first' },
-  { value: 'price_asc', label: 'Price, low to high' },
-  { value: 'price_desc', label: 'Price, high to low' },
   { value: 'name', label: 'Alphabetical' },
 ];
 
@@ -119,7 +117,7 @@ function inBand(price: number, band: string): boolean {
 
 export function applyFilters(products: Product[], f: Filters): Product[] {
   return products.filter((p) => {
-    if (f.category.length && !f.category.includes(p.category)) return false;
+    if (f.category.length && !f.category.some((category) => p.category === category || p.also_categories.includes(category))) return false;
     if (f.construction.length && !f.construction.includes(p.construction ?? 'none')) return false;
     if (f.material.length && !f.material.includes(p.upper_material)) return false;
     if (f.color.length && !f.color.includes(p.color_family)) return false;
@@ -150,7 +148,7 @@ export function facetCounts(products: Product[], f: Filters, key: FilterKey): Ma
 
   for (const p of pool) {
     switch (key) {
-      case 'category': bump(p.category); break;
+      case 'category': [p.category, ...p.also_categories].forEach(bump); break;
       case 'construction': if (p.construction) bump(p.construction); break;
       case 'material': bump(p.upper_material); break;
       case 'color': bump(p.color_family); break;

@@ -1,0 +1,3 @@
+/* Keep Solevista's existing base styles; expose Tailwind utilities for UI components. */
+@import 'tailwindcss/theme.css';
+@import 'tailwindcss/utilities.css';

@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Breadcrumb } from '@/components/Breadcrumb.tsx';
+import { SOURCE } from '@/lib/catalog.ts';
 import styles from '../../editorial.module.css';
 
 interface Doc { title: string; lede: string; sections: { heading: string; body: string[] }[] }
 
-const DOCS: Record<string, Doc> = {
+const SAMPLE_DOCS: Record<string, Doc> = {
   shipping: {
     title: 'Shipping',
     lede: 'Everything is dispatched from the workshop that made it, which is why times differ by style.',
@@ -61,10 +62,10 @@ const DOCS: Record<string, Doc> = {
     sections: [
       { heading: 'Enquiries are not orders', body: [
         'Sending an enquiry does not reserve stock, fix a price, or create a sale. A sale exists only once we have confirmed availability and you have paid an invoice we have sent you directly.',
-        'Prices shown are indicative and in the currency stated. They may change without notice, though they rarely do and never downward.',
+        'We confirm the price directly when replying to your enquiry. Special prices apply to larger sizes 11–16.',
       ]},
       { heading: 'Stock', body: [
-        'Stock figures on this site are updated from the workshop and are accurate to within a day. A size showing as available may sell between your enquiry and our reply; we will tell you immediately if it has.',
+        'Availability is confirmed when we reply to your enquiry.',
       ]},
       { heading: 'Photography', body: [
         'Leather varies. Colour on a screen is an approximation, and museum calf and shell cordovan vary pair to pair by design. If exact matching matters, tell us and we will photograph the specific pair before it ships.',
@@ -72,6 +73,40 @@ const DOCS: Record<string, Doc> = {
     ],
   },
 };
+
+const REAL_DOCS: Record<string, Doc> = {
+  shipping: {
+    title: 'Shipping',
+    lede: 'Ask us about delivery for the articles you are interested in.',
+    sections: [{ heading: 'Delivery details', body: [
+      'Send us your article numbers, sizes, quantities and delivery location by WhatsApp or email. We will confirm availability, delivery options and any charges when we reply.',
+    ] }],
+  },
+  returns: {
+    title: 'Returns',
+    lede: 'Contact us about a return or exchange.',
+    sections: [{ heading: 'Get in touch', body: [
+      'Email solevista@gmail.com with your article number and the issue. We will explain the next steps for your purchase.',
+    ] }],
+  },
+  privacy: {
+    title: 'Privacy',
+    lede: 'Contact Solevista with questions about your personal information.',
+    sections: [{ heading: 'Your enquiries', body: [
+      'If you contact us through WhatsApp or email, those services handle the message you send. For questions about information you have shared with Solevista, email solevista@gmail.com.',
+    ] }],
+  },
+  terms: {
+    title: 'Terms',
+    lede: 'This site lets you enquire about footwear; it does not take payment.',
+    sections: [{ heading: 'Enquiries', body: [
+      'Adding an article to your cart and sending an enquiry does not place an order. We will confirm availability, pricing and delivery details when we reply.',
+      'For sizes 11–16, special prices may apply. Ask us about the size and article you need.',
+    ] }],
+  },
+};
+
+const DOCS = SOURCE.origin === 'csv' ? REAL_DOCS : SAMPLE_DOCS;
 
 export function generateStaticParams() {
   return Object.keys(DOCS).map((slug) => ({ slug }));

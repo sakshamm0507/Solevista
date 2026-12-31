@@ -1,5 +1,10 @@
 # Photography drop folder
 
+The Solevista import script creates optimized WebP copies from the original
+photo folders. The current articles have up to 10 angles per style, and the
+gallery displays the extra named angles too.
+On a deployed site, upload new files through the site's normal deployment process.
+
 One folder per SKU. Drop image files in and they are picked up on next request —
 there is no import step, no database row, and nothing to rebuild.
 
@@ -9,11 +14,11 @@ there is no import step, no database row, and nothing to rebuild.
 
 ## How many photos does a SKU need?
 
-Any number from zero to eight. The site adapts:
+Any number of photos. The site adapts:
 
 | Photos | Behaviour                                                             |
 |--------|-----------------------------------------------------------------------|
-| 8      | Full fixed angle sequence. Gallery complete, tile hover swap active.  |
+| 8+     | Standard angles and any additional views appear in the gallery.      |
 | 2–7    | Gallery shows exactly those, in sequence order. Hover swap active.    |
 | 1      | Used as the grid tile and the PDP hero. Hover swap and dots disabled. |
 | 0      | Generated plate placeholders so the page stays reviewable pre-shoot.  |
