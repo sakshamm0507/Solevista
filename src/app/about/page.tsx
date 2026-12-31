@@ -2,20 +2,37 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Breadcrumb } from '@/components/Breadcrumb.tsx';
 import { Photo } from '@/components/Photo.tsx';
-import { PRODUCTS } from '@/lib/catalog.ts';
+import { PRODUCTS, SOURCE } from '@/lib/catalog.ts';
 import { resolveGallery } from '@/lib/photos.ts';
 import styles from '../editorial.module.css';
 
-const FOUNDED = process.env.BRAND_FOUNDED || '1936';
 const BRAND = process.env.BRAND_NAME || 'Solevista';
 
 export const metadata: Metadata = {
-  title: 'About and heritage',
-  description: `${BRAND}, established ${FOUNDED}. Footwear for men, women and children, from welted formals to moulded sliders.`,
+  title: 'About Solevista',
+  description: `Explore the ${BRAND} footwear collection and enquire about articles, sizes and colours.`,
 };
 
 export default function AboutPage() {
   const image = resolveGallery(PRODUCTS[4]).primary;
+
+  if (SOURCE.origin === 'csv') return (
+    <div className="container">
+      <header className={styles.header}>
+        <Breadcrumb trail={[{ href: '/', label: 'Home' }, { label: 'About' }]} />
+        <h1 className="t-display-1">Find your next pair with Solevista.</h1>
+        <p className={`t-body ${styles.lede}`}>Explore our footwear by article, colour and UK size. Add the styles you like to your cart, then send us an enquiry by WhatsApp or email.</p>
+      </header>
+      <div className={`${styles.body} ${styles.two}`}>
+        <div className={styles.twoAside}><Photo image={image} sizes="(min-width: 1024px) 33vw, 100vw" ratio="4/5" /></div>
+        <div className={`${styles.twoMain} prose`}>
+          <h2>How enquiries work</h2>
+          <p>Tell us the article numbers, sizes and quantities you need. We will reply with availability and details before you decide.</p>
+          <p><Link href="/shoes">Browse the collection</Link> or <Link href="/cart">open your cart</Link>.</p>
+        </div>
+      </div>
+    </div>
+  );
 
   return (
     <div className="container">
@@ -51,8 +68,7 @@ export default function AboutPage() {
               product page and drawn where there is something to draw.
             </li>
             <li>
-              Put a percentage badge on a price. Where a style is marked down, the old price is
-              struck through and that is the whole announcement.
+              Ask you to pay before we have discussed the article, size and quantity you need.
             </li>
             <li>
               Guess your size to close a sale. If the fit sounds wrong in your message, we will

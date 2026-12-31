@@ -18,13 +18,13 @@ export default function CartPage() {
         <Breadcrumb trail={[{ href: '/', label: 'Home' }, { label: 'Cart' }]} />
         <h1 className="t-display-2">Your cart</h1>
         <p className={`t-body ${styles.intro}`}>
-          Nothing is charged here. Sending the cart opens a conversation with {BRAND} — we
-          confirm the size, the width and the delivery date before any money changes hands.
+          Choose your footwear and quantity, then proceed to WhatsApp or email. Your message
+          opens ready to review and send to {BRAND}.
         </p>
       </header>
 
       <div className={styles.cartBlock}>
-        <CartComposer brand={BRAND} layout="page" />
+        <CartComposer brand={BRAND} salesEmail={process.env.EMAIL_TO_SALES || 'solevista@gmail.com'} layout="page" />
       </div>
     </div>
   );

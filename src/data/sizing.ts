@@ -60,11 +60,12 @@ export function buildSizes(
   sku: string,
   profile: SizeProfile,
   widths: WidthFitting[],
+  selectedSizes?: string[],
 ): SizeRow[] {
   const fittings: (WidthFitting | null)[] = widths.length ? widths : [null];
   const rows: SizeRow[] = [];
   for (const width of fittings) {
-    for (const [uk, us, eu, sort] of runFor(profile)) {
+    for (const [uk, us, eu, sort] of runFor(profile).filter(([uk]) => !selectedSizes || selectedSizes.includes(uk))) {
       rows.push({
         size_uk: uk,
         size_us: us,

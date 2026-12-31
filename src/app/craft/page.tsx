@@ -4,15 +4,14 @@ import { Breadcrumb } from '@/components/Breadcrumb.tsx';
 import {
   ConstructionDiagram, CONSTRUCTION_NOTE,
 } from '@/components/ConstructionDiagram.tsx';
-import { PRODUCTS } from '@/lib/catalog.ts';
+import { PRODUCTS, SOURCE } from '@/lib/catalog.ts';
 import { CONSTRUCTION_LABEL } from '@/lib/format.ts';
 import { DIAGRAMMABLE, type Construction } from '@/data/types.ts';
 import styles from '../editorial.module.css';
 
 export const metadata: Metadata = {
   title: 'Craft and construction',
-  description:
-    'How a welted shoe is put together, layer by layer, and why the construction decides whether it lasts three years or thirty.',
+  description: 'Ask Solevista about the construction of a footwear article.',
 };
 
 /* Ordered most repairable to least, which is the argument the page is making. */
@@ -23,6 +22,15 @@ const ORDER: Construction[] = [
 ];
 
 export default function CraftPage() {
+  if (SOURCE.origin === 'csv') return (
+    <div className="container">
+      <header className={styles.header}>
+        <Breadcrumb trail={[{ href: '/', label: 'Home' }, { label: 'Construction' }]} />
+        <h1 className="t-display-1">Ask about a style’s construction.</h1>
+        <p className={`t-body ${styles.lede}`}>Construction details vary by article. <Link href="/shoes">Find the article</Link> and send us its number; we can help with materials, fit and care.</p>
+      </header>
+    </div>
+  );
   const used = new Set(PRODUCTS.map((p) => p.construction).filter(Boolean) as Construction[]);
   const order = ORDER.filter((c) => used.has(c));
 

@@ -58,9 +58,8 @@ export function SizeGuideModal({
           </table>
 
           <p className={`t-spec ${styles.note}`}>
-            Measure at the end of the day with the sock you intend to wear. Leather gives across
-            the joint, never in length — so buy for length and choose the width that is snug on
-            the first wear.
+            Measure at the end of the day with the sock you intend to wear. If you are between
+            sizes, ask us for fit advice before ordering.
           </p>
         </div>
       </dialog>

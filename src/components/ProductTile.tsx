@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import type { Product } from '@/data/types.ts';
-import { CATEGORY_BY_SLUG, PRODUCTS, totalStock } from '@/lib/catalog.ts';
-import { formatPrice } from '@/lib/format.ts';
+import { CATEGORY_BY_SLUG, PRODUCTS } from '@/lib/catalog.ts';
 import { resolveGallery, swatchSrc } from '@/lib/photos.ts';
 import { Photo } from './Photo.tsx';
 import styles from './ProductTile.module.css';
@@ -16,7 +15,6 @@ export function ProductTile({
   product, priority = false,
 }: { product: Product; priority?: boolean }) {
   const gallery = resolveGallery(product);
-  const soldOut = totalStock(product) === 0;
 
   /* Colour variants of the same style, if any exist. */
   const variants = PRODUCTS.filter((p) => p.style_code === product.style_code);
@@ -32,24 +30,17 @@ export function ProductTile({
               <Photo image={gallery.secondary} sizes={TILE_SIZES} ratio="4/5" />
             </div>
           )}
-          {soldOut && <span className={styles.soldOut}>Sold out</span>}
         </div>
 
         <div className={styles.meta}>
           <p className="t-label">{category?.name ?? product.department}</p>
           <h3 className={`t-product ${styles.name}`}>{product.style_name}</h3>
-          <p className={`t-price ${styles.price}`}>
-            {formatPrice(product.price, product.currency)}
-            {/* No percentage badge — a loud discount undoes the positioning. */}
-            {product.mrp && product.mrp > product.price && (
-              <span className={styles.mrp}>{formatPrice(product.mrp, product.currency)}</span>
-            )}
-          </p>
+          <p className="t-spec c-secondary">Article {product.sku}</p>
         </div>
       </Link>
 
       <ul className={styles.swatches}>
-        {variants.map((v) => (
+        {variants.length > 1 && variants.map((v) => (
           <li key={v.sku}>
             <Link
               href={`/products/${v.slug}`}

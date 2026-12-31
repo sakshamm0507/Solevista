@@ -1,7 +1,7 @@
 /* Shared by client and server — no Node-only imports. */
 
 export function businessNumber(): string {
-  return (process.env.NEXT_PUBLIC_WHATSAPP_BUSINESS_NUMBER || '').replace(/\D/g, '');
+  return (process.env.NEXT_PUBLIC_WHATSAPP_BUSINESS_NUMBER || '917007271093').replace(/\D/g, '');
 }
 
 /** Deep link into the sender's own WhatsApp, pre-addressed and pre-written. */

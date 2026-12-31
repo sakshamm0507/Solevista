@@ -7,17 +7,14 @@
 @media (min-width: 1024px) {
   .pdp {
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    /* auto + 1fr: the tall gallery spanning both rows must not inflate row 1,
-       or the sticky panel is pushed below the fold. */
-    grid-template-rows: auto 1fr;
+    grid-template-rows: auto auto;
     column-gap: var(--gutter);
     row-gap: var(--space-5);
     align-items: start;
     padding-top: var(--space-6);
   }
-  /* Gallery spans 1–7, sticky panel spans 9–12 */
-  .gallery  { grid-column: 1 / span 7; grid-row: 1 / span 2; }
-  .crumb    { grid-column: 9 / span 4; grid-row: 1; }
+  .gallery  { grid-column: 1 / span 7; grid-row: 2; }
+  .crumb    { grid-column: 1 / -1; grid-row: 1; }
   .panelCol { grid-column: 9 / span 4; grid-row: 2; }
 }
 

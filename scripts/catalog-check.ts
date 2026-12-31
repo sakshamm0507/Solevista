@@ -3,6 +3,7 @@
 
 import { PRODUCTS, SOURCE, validateCatalog } from '../src/data/catalog.ts';
 import { CATEGORY_BY_SLUG } from '../src/data/taxonomy.ts';
+import { productsIn } from '../src/lib/catalog.ts';
 import { photoReport } from '../src/lib/photos.ts';
 import { platePlaceholder, swatchPlaceholder } from '../src/lib/placeholder.ts';
 import { IMAGE_ROLE_SEQUENCE } from '../src/data/types.ts';
@@ -37,7 +38,7 @@ const byDept = new Map<string, number>();
 for (const p of PRODUCTS) byDept.set(p.department, (byDept.get(p.department) ?? 0) + 1);
 console.log(`  ${[...byDept.entries()].map(([d, n]) => `${d} ${n}`).join(' · ')}`);
 const emptyCategories = [...CATEGORY_BY_SLUG.values()].filter(
-  (c) => !PRODUCTS.some((p) => p.category === c.slug),
+  (c) => productsIn(c.slug).length === 0,
 );
 if (emptyCategories.length) {
   console.log(`  ${emptyCategories.length} categories have no products and will render an empty state:`);
@@ -77,23 +78,21 @@ for (const e of svgErrors.slice(0, 8)) console.log(`    · ${e}`);
 console.log('');
 console.log('Photography coverage');
 console.log('────────────────────');
-console.log(`  ${pad('SKU', 14)} ${pad('shot', 6)} missing roles`);
+console.log(`  ${pad('SKU', 14)} ${pad('photos', 6)} missing standard roles`);
 
-let complete = 0;
 let none = 0;
 for (const row of report) {
-  if (row.missing.length === 0) complete++;
   if (row.photographed === 0) none++;
   const missing = row.photographed === 0
     ? 'all — using generated plates'
     : row.missing.length
       ? row.missing.join(', ')
       : '—';
-  console.log(`  ${pad(row.sku, 14)} ${pad(`${row.photographed}/${IMAGE_ROLE_SEQUENCE.length}`, 6)} ${missing}`);
+  console.log(`  ${pad(row.sku, 14)} ${pad(String(row.photographed), 6)} ${missing}`);
 }
 
 console.log('');
-console.log(`  ${complete} of ${report.length} styles have the full eight-angle sequence.`);
+console.log(`  ${report.length - none} of ${report.length} styles have real photography.`);
 if (none) {
   console.log(`  ${none} have no photography at all and are rendering placeholder plates.`);
   console.log('  Create these folders and drop images in — nothing to import:');

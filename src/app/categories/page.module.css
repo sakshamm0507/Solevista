@@ -1,0 +1,13 @@
+.page { padding-bottom: var(--space-9); }
+.header { padding-block: var(--space-6); border-bottom: var(--press-rule); }
+.header h1 { margin-block: var(--space-3); }
+.header p:last-child { max-width: 48ch; }
+.department { padding-block: var(--space-6); border-bottom: 1px solid var(--rule); }
+.departmentHeading { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-4); }
+.allLink { font-size: var(--spec-size); text-underline-offset: 3px; }
+.allLink:hover { text-decoration: underline; }
+.categories { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2); list-style: none; padding: 0; margin: 0; }
+.category { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); min-height: 68px; padding: var(--space-3); border: 1px solid var(--rule); font-size: var(--spec-size); }
+.category:hover { border-color: var(--ink); color: var(--accent); }
+@media (max-width: 900px) { .categories { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 550px) { .categories { grid-template-columns: 1fr; } }

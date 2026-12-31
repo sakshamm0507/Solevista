@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
 import { Breadcrumb } from '@/components/Breadcrumb.tsx';
+import { SOURCE } from '@/lib/catalog.ts';
 import styles from '../editorial.module.css';
 import list from './stockists.module.css';
 
 export const metadata: Metadata = {
   title: 'Stockists',
-  description: 'Where to try the lasts on before you enquire.',
+  description: 'Ask Solevista about in-person shopping options.',
 };
 
 const STOCKISTS = [
@@ -18,6 +19,15 @@ const STOCKISTS = [
 ];
 
 export default function StockistsPage() {
+  if (SOURCE.origin === 'csv') return (
+    <div className="container">
+      <header className={styles.header}>
+        <Breadcrumb trail={[{ href: '/', label: 'Home' }, { label: 'Stockists' }]} />
+        <h1 className="t-display-1">Ask about in-person shopping.</h1>
+        <p className={`t-body ${styles.lede}`}>Email <a href="mailto:solevista@gmail.com">solevista@gmail.com</a> to ask where you can see a particular article in person.</p>
+      </header>
+    </div>
+  );
   return (
     <div className="container">
       <header className={styles.header}>

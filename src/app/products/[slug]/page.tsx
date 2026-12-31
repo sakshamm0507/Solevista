@@ -14,14 +14,13 @@ import {
   CATEGORY_BY_SLUG, categoryHref, getDepartment, getProduct, PRODUCTS, relatedTo,
 } from '@/lib/catalog.ts';
 import {
-  CONSTRUCTION_LABEL, formatPrice, MATERIAL_LABEL, SOLE_LABEL, WIDTH_LABEL,
+  CONSTRUCTION_LABEL, MATERIAL_LABEL, SOLE_LABEL,
 } from '@/lib/format.ts';
 import { DIAGRAMMABLE } from '@/data/types.ts';
 import { resolveGallery, swatchSrc } from '@/lib/photos.ts';
 import styles from './product.module.css';
 
 const GALLERY_SENTINEL = 'pdp-gallery';
-const BRAND = process.env.BRAND_NAME || 'Solevista';
 const PDP_SIZES = '(min-width: 1024px) 58vw, 100vw';
 
 export function generateStaticParams() {
@@ -65,23 +64,20 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     { label: 'Style code', value: product.style_code },
     ...(product.last_name ? [{ label: 'Last', value: `${product.last_name} — ${product.last_code}` }] : []),
     ...(product.construction ? [{ label: 'Construction', value: CONSTRUCTION_LABEL[product.construction] }] : []),
-    { label: 'Upper', value: MATERIAL_LABEL[product.upper_material] },
+    ...(product.upper_material !== 'unknown' ? [{ label: 'Upper', value: MATERIAL_LABEL[product.upper_material] }] : []),
     ...(product.tannery ? [{ label: 'Tannery', value: product.tannery }] : []),
     ...(product.lining ? [{ label: 'Lining', value: product.lining }] : []),
-    {
+    ...(product.sole_material !== 'unknown' ? [{
       label: 'Sole',
       value: product.sole_thickness_mm
         ? `${SOLE_LABEL[product.sole_material]} — ${product.sole_thickness_mm}mm`
         : SOLE_LABEL[product.sole_material],
-    },
+    }] : []),
     ...(product.welt_stitch_visible !== null
       ? [{ label: 'Welt stitch', value: product.welt_stitch_visible ? 'Visible' : 'Concealed' }]
       : []),
-    ...(product.width_fittings.length
-      ? [{ label: 'Widths', value: product.width_fittings.join(' · ') }]
-      : [{ label: 'Fitting', value: 'One standard width' }]),
-    { label: 'Made in', value: product.country_of_make },
-    { label: 'Resoleable', value: product.resoleable ? 'Yes' : 'No' },
+    ...(product.country_of_make ? [{ label: 'Made in', value: product.country_of_make }] : []),
+    ...(product.resoleable !== null ? [{ label: 'Resoleable', value: product.resoleable ? 'Yes' : 'No' }] : []),
     { label: 'SKU', value: product.sku },
   ];
 
@@ -92,16 +88,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     sku: product.sku,
     description: product.editorial_copy,
     color: product.color_name,
-    material: MATERIAL_LABEL[product.upper_material],
-    offers: {
-      '@type': 'Offer',
-      price: (product.price / 100).toFixed(2),
-      priceCurrency: product.currency,
-      availability: product.sizes.some((s) => s.stock > 0)
-        ? 'https://schema.org/InStock'
-        : 'https://schema.org/OutOfStock',
-      availableDeliveryMethod: 'https://schema.org/OnSitePickup',
-    },
+    ...(product.upper_material !== 'unknown' ? { material: MATERIAL_LABEL[product.upper_material] } : {}),
   };
 
   return (
@@ -125,7 +112,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
         <div className={styles.gallery}>
           <div id={GALLERY_SENTINEL}>
-            {gallery.images.length > 1 ? (
+            {gallery.photographed > 0 && gallery.images.length > 1 ? (
               <FlipGallery
                 key={product.sku}
                 items={gallery.images.map((image) => ({
@@ -136,8 +123,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                 }))}
               />
             ) : (
-              <Gallery count={gallery.images.length}>
-                {gallery.images.map((image, i) => (
+              <Gallery count={gallery.photographed > 0 ? gallery.images.length : 1}>
+                {(gallery.photographed > 0 ? gallery.images : gallery.images.slice(0, 1)).map((image, i) => (
                   <Photo key={image.role} image={image} sizes={PDP_SIZES} priority={i === 0} />
                 ))}
               </Gallery>
@@ -158,11 +145,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               slug: product.slug,
               style_name: product.style_name,
               color_name: product.color_name,
-              price: product.price,
-              mrp: product.mrp,
-              currency: product.currency,
               last_name: product.last_name,
-              width_fittings: product.width_fittings,
               sizes: product.sizes,
               size_profile: product.size_profile,
               break_in_notes: product.break_in_notes,
@@ -170,18 +153,19 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             }}
             variants={variants}
             gallerySentinel={GALLERY_SENTINEL}
-            brand={BRAND}
           />
 
           <div className={styles.accordions}>
             <Accordion>
-              <AccordionItem title="Construction" open>
-                {product.construction && <p>{CONSTRUCTION_NOTE[product.construction]}</p>}
-                {hasDiagram && (
-                  <ConstructionDiagram construction={product.construction} labelled={false} />
-                )}
-                <p>{product.spec_copy}</p>
-              </AccordionItem>
+              {(product.construction || product.spec_copy) && (
+                <AccordionItem title="Construction" open>
+                  {product.construction && <p>{CONSTRUCTION_NOTE[product.construction]}</p>}
+                  {hasDiagram && (
+                    <ConstructionDiagram construction={product.construction} labelled={false} />
+                  )}
+                  {product.spec_copy && <p>{product.spec_copy}</p>}
+                </AccordionItem>
+              )}
 
               <AccordionItem title="Materials and specification">
                 <SpecTable rows={specRows} />
@@ -189,18 +173,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
               <AccordionItem title="Fit and sizing">
                 {product.break_in_notes && <p>{product.break_in_notes}</p>}
-                {product.width_fittings.length > 0 ? (
-                  <p>
-                    <strong>Widths</strong> — {product.width_fittings.map((w) => WIDTH_LABEL[w]).join(', ')}.
-                    Each width is a separate size run, so a UK 9 in E and a UK 9 in F are two
-                    different shoes.
-                  </p>
-                ) : (
-                  <p>
-                    Cut on one standard fitting. Sized in{' '}
-                    {product.size_profile === 'kids' ? 'UK 8 to 5, child through youth' : `the ${product.size_profile} run`}.
-                  </p>
-                )}
+                <p>Choose a UK size above, or ask us for fit advice with your enquiry.</p>
               </AccordionItem>
 
               {product.patina_notes && (
@@ -213,13 +186,13 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                 <p>{product.care_notes}</p>
               </AccordionItem>
 
-              <AccordionItem title="Resoling">
+              {product.resoleable !== null && <AccordionItem title="Resoling">
                 <p>
                   {product.resoleable && product.construction
                     ? `This shoe is ${CONSTRUCTION_LABEL[product.construction].toLowerCase()}, so the outsole can be replaced without disturbing the upper. We resole in-house and return the shoe within four weeks.`
                     : 'This construction cannot be resoled — the sole is bonded or moulded to the upper. When it wears through, the shoe is finished.'}
                 </p>
-              </AccordionItem>
+              </AccordionItem>}
             </Accordion>
           </div>
         </div>

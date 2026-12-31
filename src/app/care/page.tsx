@@ -2,13 +2,13 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Breadcrumb } from '@/components/Breadcrumb.tsx';
 import { Accordion, AccordionItem } from '@/components/Accordion.tsx';
-import { PRODUCTS } from '@/lib/catalog.ts';
+import { PRODUCTS, SOURCE } from '@/lib/catalog.ts';
 import { LEATHER_MATERIALS, MATERIAL_LABEL } from '@/lib/format.ts';
 import styles from '../editorial.module.css';
 
 export const metadata: Metadata = {
-  title: 'Leather care',
-  description: 'Cedar trees, a brush, and restraint — and what the non-leather half of the range actually needs instead.',
+  title: 'Footwear care',
+  description: 'Ask Solevista for care guidance for your article.',
 };
 
 const ROUTINE = [
@@ -20,6 +20,15 @@ const ROUTINE = [
 ];
 
 export default function CarePage() {
+  if (SOURCE.origin === 'csv') return (
+    <div className="container">
+      <header className={styles.header}>
+        <Breadcrumb trail={[{ href: '/', label: 'Home' }, { label: 'Footwear care' }]} />
+        <h1 className="t-display-1">Care for your pair.</h1>
+        <p className={`t-body ${styles.lede}`}>Care depends on the material and finish. Send us your article number at <a href="mailto:solevista@gmail.com">solevista@gmail.com</a> before using a cleaner or polish.</p>
+      </header>
+    </div>
+  );
   /* One entry per material actually in the range, leathers first — the routine
      above is written for leather and would be wrong advice for EVA. */
   const materials = [...new Map(PRODUCTS.map((p) => [p.upper_material, p])).values()].sort((a, b) => {

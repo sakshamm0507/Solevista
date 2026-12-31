@@ -6,7 +6,7 @@ import { CatalogView, type SearchParams } from '@/components/CatalogView.tsx';
 import { Photo } from '@/components/Photo.tsx';
 import { SectionHead } from '@/components/SectionHead.tsx';
 import {
-  categoriesIn, categoryHref, DEPARTMENTS, getDepartment, productsIn, productsInDepartment,
+  categoriesIn, categoryHref, DEPARTMENTS, getDepartment, productsIn, productsInDepartment, SOURCE,
 } from '@/lib/catalog.ts';
 import { resolveGallery } from '@/lib/photos.ts';
 import styles from '../collection.module.css';
@@ -31,7 +31,7 @@ export default async function DepartmentPage({
   const info = getDepartment(department);
   if (!info) notFound();
 
-  const categories = categoriesIn(department);
+  const categories = categoriesIn(department).filter((category) => SOURCE.origin !== 'csv' || productsIn(category.slug).length > 0);
   const pool = productsInDepartment(department);
 
   return (

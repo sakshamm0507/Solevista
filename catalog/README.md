@@ -2,6 +2,13 @@
 
 Two things per product: **a row in a spreadsheet** and **a folder of photos**.
 No admin login, no import button, no database. Save the file, reload the page.
+After the site is deployed, publish a new deployment to make CSV or photo changes live.
+
+The first 23 Solevista articles are already in `catalog/products.csv`. Their
+optimized images are in `public/photography/<article number>/`. The CSV's
+`photo_folder` column stores that public path; the image files are separate.
+Run `node scripts/import-footwear-photos.mjs "D:\footwear photos\Final categories"`
+to regenerate the CSV and optimized photos from the original folders.
 
 ## 1. Start the spreadsheet
 
@@ -35,7 +42,6 @@ photo folders are still missing, and refuses to pass if anything is wrong.
 | `colour_family` | One value from the list below — drives the colour filter | `black` |
 | `material` | Upper material, from the list below | `full_grain_calf` |
 | `sole` | Sole material, from the list below | `leather` |
-| `price` | Whole rupees, no symbol, no commas | `4999` |
 | `description` | One or two sentences. Wrap in quotes if it contains a comma. | `"A single seam across the toe."` |
 
 **Optional** — leave blank and the product page drops the row rather than
@@ -43,7 +49,9 @@ showing an empty one.
 
 | Column | What it is |
 |---|---|
-| `mrp` | Whole rupees. Shown struck through next to the price. Must be ≥ `price`. |
+| `mrp` | Optional internal field. The enquiry catalogue does not display prices. |
+| `price` | Optional internal field. Leave blank for an enquiry-only catalogue. |
+| `sizes` | UK sizes separated by `|`, for example `6|7|8|9|10`. Larger sizes can be requested in the enquiry. |
 | `construction` | From the list below. Blank means "not stated". Also decides whether the style is marked resoleable and whether it gets a cross-section diagram. |
 | `released` | `YYYY-MM-DD`. Drives "new arrivals" ordering. Defaults to today. |
 | `widths` | `D\|E\|F`. Only for styles genuinely cut in multiple fittings — **each width becomes its own size run**, so do not list widths you do not stock. Blank means one standard fitting. |
@@ -54,10 +62,12 @@ showing an empty one.
 | `break_in` | Honest expectations. Reduces returns on welted footwear. |
 | `patina` | How it ages |
 | `care` | Overrides the automatic advice for the material |
+| `photo_folder` | Public image folder, such as `/photography/sv-1101`. Defaults to `/photography/<model>`. |
+| `also_categories` | Additional category slugs separated by `|`. The article appears in each listed category without duplicating its product page. |
 
-Sizes are **not** in the spreadsheet. They come from the category: men UK 6–12,
-women UK 3–8, kids UK 8–13 then 1–5, sports UK 5–12. Stock levels are generated
-for now — wiring real stock is a separate job.
+If `sizes` is blank, the site uses the category's default size run. Enter the
+sizes listed for each article to avoid showing sizes that are not in its range.
+Availability is confirmed in the enquiry; the site does not display stock levels.
 
 ## 3. The valid values
 
@@ -67,6 +77,7 @@ Copy these exactly. `npm run catalog:check` will tell you if you miss.
 
 ```
 men-formals   men-casual   men-boots   men-slip-on   men-sandals
+men-oxfords   men-loafers  men-mojri   men-nagra    men-kolhapuri
 men-outdoor   men-clogs    men-slider  men-flip-flop
 
 women-heels   women-pumps  women-ballerina  women-flats  women-sneakers
@@ -91,7 +102,7 @@ black  brown  tan  oxblood  grey  white  blue  green  red  pink  yellow  metalli
 **`material`**
 
 ```
-full_grain_calf  shell_cordovan  museum_calf  suede  nubuck  pull_up
+unknown          full_grain_calf  shell_cordovan  museum_calf  suede  nubuck  pull_up
 scotch_grain     patent          canvas       knit_textile  mesh
 synthetic        pu_leather      rubber       eva           jute   velvet
 ```
@@ -99,7 +110,7 @@ synthetic        pu_leather      rubber       eva           jute   velvet
 **`sole`**
 
 ```
-leather  dainite  crepe  commando  rubber  eva  phylon  tpr  pu  cork
+unknown  leather  dainite  crepe  commando  rubber  eva  phylon  tpr  pu  cork
 ```
 
 **`construction`**

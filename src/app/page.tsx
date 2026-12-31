@@ -2,17 +2,31 @@
 import Link from 'next/link';
 import { ProductTile } from '@/components/ProductTile.tsx';
 import { Reveal } from '@/components/Reveal.tsx';
-import { newArrivals, productsIn } from '@/lib/catalog.ts';
+import { ParallaxImage } from '@/components/ui/ParallaxImage.tsx';
+import { newArrivals, productsIn, SOURCE } from '@/lib/catalog.ts';
+import { resolveGallery } from '@/lib/photos.ts';
 import { FeaturedStyles } from './FeaturedStyles.tsx';
 import styles from './home.module.css';
 
-const collections = [
+const sampleCollections = [
   { label: 'Sneakers', note: 'For every day', image: 'sneakers', category: 'women-sneakers', href: '/women/sneakers' },
   { label: 'Formal shoes', note: 'For the occasion', image: 'formals', category: 'men-formals', href: '/men/formals' },
   { label: 'Sandals', note: 'For sunny days', image: 'sandals', category: 'men-sandals', href: '/men/sandals' },
 ];
 
+const realCollections = [
+  { label: 'Oxfords', note: 'For the occasion', image: 'formals', category: 'men-oxfords', href: '/men/oxfords' },
+  { label: 'Sandals', note: 'For every day', image: 'sandals', category: 'men-sandals', href: '/men/sandals' },
+  { label: 'Kolhapuri', note: 'Easy slip-on styles', image: 'sandals', category: 'men-kolhapuri', href: '/men/kolhapuri' },
+];
+
+function collectionImage(category: string, fallback: string) {
+  const product = productsIn(category)[0];
+  return SOURCE.origin === 'csv' && product ? resolveGallery(product).primary.src : fallback;
+}
+
 export default function HomePage() {
+  const collections = SOURCE.origin === 'csv' ? realCollections : sampleCollections;
   const picks = collections.flatMap(({ label, category }) =>
     productsIn(category).slice(0, 1).map(product => ({ label, product }))
   );
@@ -29,9 +43,9 @@ export default function HomePage() {
           <p>From laid-back mornings to dressed-up evenings, find the pairs that make every outfit feel complete.</p>
           <a className={styles.button} href="#collections">Discover your style <span aria-hidden="true">↗</span></a>
         </div>
-        <div className={styles.visual}>
-          <Image src="/homepage/hero.jpg" alt="Beige sneakers in rainbow light" fill preload sizes="(max-width: 650px) 100vw, 52vw" />
-        </div>
+        <ParallaxImage className={styles.visual} intensity={24}>
+          <Image src="/homepage/hero-boots-original-clean.png" alt="Brown leather ankle boots on travertine steps" fill preload sizes="(max-width: 650px) 100vw, 52vw" />
+        </ParallaxImage>
       </section>
 
       <nav className={styles.highlights} aria-label="Footwear guides">
@@ -47,9 +61,15 @@ export default function HomePage() {
         </Reveal>
         <p className={styles.swipeHint}>Swipe to explore the collection <span aria-hidden="true">→</span></p>
         <div className={styles.cards}>
-          {collections.map(c => (
+          {collections.map((c, i) => (
             <Link key={c.category} href={c.href} className={styles.card}>
-              <Image src={`/homepage/${c.image}.jpg`} alt="" fill sizes="(max-width: 650px) 100vw, 30vw" />
+              <ParallaxImage className={styles.cardMedia} intensity={i === 1 ? -16 : 16}>
+                <Image
+                  src={collectionImage(c.category, `/homepage/${c.image}.jpg`)}
+                  alt={SOURCE.origin === 'csv' ? `${c.label} in the Solevista collection` : ''}
+                  fill sizes="(max-width: 650px) 100vw, 30vw"
+                />
+              </ParallaxImage>
               <div className={styles.caption}>
                 <div><small>{c.note}</small><strong>{c.label}</strong></div>
                 <span aria-hidden="true">↗</span>
@@ -57,6 +77,7 @@ export default function HomePage() {
             </Link>
           ))}
         </div>
+        <Link className={styles.textLink} href="/categories">Explore all categories ↗</Link>
       </section>
 
       <section className={`${styles.section} ${styles.featured}`}>
@@ -71,9 +92,13 @@ export default function HomePage() {
       </section>
 
       <section className={styles.story}>
-        <div className={styles.visual}>
-          <Image src="/homepage/story.jpg" alt="Sneakers worn with denim" fill sizes="(max-width: 650px) 100vw, 50vw" />
-        </div>
+        <ParallaxImage className={styles.visual} intensity={-20}>
+          <Image
+            src={collectionImage('men-loafers', '/homepage/story.jpg')}
+            alt={SOURCE.origin === 'csv' ? 'A Solevista loafer' : 'Sneakers worn with denim'}
+            fill sizes="(max-width: 650px) 100vw, 50vw"
+          />
+        </ParallaxImage>
         <Reveal className={styles.storyCopy}>
           <p className={styles.eyebrow}>The Solevista way</p>
           <h2>Good shoes take you places.</h2>

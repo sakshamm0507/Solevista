@@ -26,6 +26,7 @@ export const CONSTRUCTION_LABEL: Record<Construction, string> = {
 };
 
 export const MATERIAL_LABEL: Record<UpperMaterial, string> = {
+  unknown: 'Material to confirm',
   full_grain_calf: 'Full-grain calf',
   shell_cordovan: 'Shell cordovan',
   museum_calf: 'Museum calf',
@@ -46,6 +47,7 @@ export const MATERIAL_LABEL: Record<UpperMaterial, string> = {
 };
 
 export const SOLE_LABEL: Record<SoleMaterial, string> = {
+  unknown: 'Sole material to confirm',
   leather: 'Leather',
   dainite: 'Dainite',
   crepe: 'Crepe',

@@ -19,7 +19,7 @@ export const DEPARTMENTS: DepartmentInfo[] = [
     possessive: 'Men’s',
     name: 'Men',
     description:
-      'Formals on a leather sole through to sliders you can leave by the door. Widths on the welted styles, one standard fitting on the rest.',
+      'Explore men’s shoes, sandals and traditional styles in the Solevista collection.',
     sort: 1,
   },
   {
@@ -49,17 +49,27 @@ export const DEPARTMENTS: DepartmentInfo[] = [
 ];
 
 export const CATEGORIES: Category[] = [
+  { slug: 'men-oxfords', department: 'men', name: 'Oxfords', size_profile: 'men', sort: 20,
+    description: 'Oxford styles in the Solevista collection. Ask us about colours and fit before ordering.' },
+  { slug: 'men-loafers', department: 'men', name: 'Loafers', size_profile: 'men', sort: 21,
+    description: 'Slip-on loafer styles in the Solevista collection.' },
+  { slug: 'men-mojri', department: 'men', name: 'Mojri', size_profile: 'men', sort: 22,
+    description: 'Mojri styles in the Solevista collection.' },
+  { slug: 'men-nagra', department: 'men', name: 'Nagra', size_profile: 'men', sort: 23,
+    description: 'Nagra styles in the Solevista collection.' },
+  { slug: 'men-kolhapuri', department: 'men', name: 'Kolhapuri', size_profile: 'men', sort: 24,
+    description: 'Kolhapuri sandal styles in the Solevista collection.' },
   /* ── Men ──────────────────────────────────────────────────────────────── */
   { slug: 'men-formals', department: 'men', name: 'Formals', size_profile: 'men', sort: 1,
     description: 'Oxfords, derbies and a wholecut. The only part of the range that is welted, and the only part that can be resoled.' },
   { slug: 'men-casual', department: 'men', name: 'Casual', size_profile: 'men', sort: 2,
     description: 'Canvas, suede and loafers for days that are not formal but are not the gym either.' },
   { slug: 'men-boots', department: 'men', name: 'Boots', size_profile: 'men', sort: 3,
-    description: 'Chukkas and cap-toes on crepe and Dainite. Storm welts where the weather warrants one.' },
+    description: 'Ankle boots in the Solevista collection. Ask us about fit, materials and availability.' },
   { slug: 'men-slip-on', department: 'men', name: 'Slip-on', size_profile: 'men', sort: 4,
-    description: 'No laces, no buckles. Knit and suede uppers that give within a week and then stop.' },
+    description: 'Easy-to-wear slip-on shoes in the Solevista collection.' },
   { slug: 'men-sandals', department: 'men', name: 'Sandals', size_profile: 'men', sort: 5,
-    description: 'Strapped and buckled, in leather for the evening and moulded synthetics for everything else.' },
+    description: 'Open-toe and slip-on sandals in the Solevista collection.' },
   { slug: 'men-outdoor', department: 'men', name: 'Outdoor', size_profile: 'men', sort: 6,
     description: 'Trail shoes and hiking boots. Lugged soles, sealed seams, and grip that is the point.' },
   { slug: 'men-clogs', department: 'men', name: 'Clogs', size_profile: 'men', sort: 7,

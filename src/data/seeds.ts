@@ -9,12 +9,14 @@ import type {
 
 export interface Seed {
   cat: string;
+  alsoCategories?: string[];
   name: string;
   /** Style / model code. */
   code: string;
   /** Full SKU. Defaults to `SV-<code>` for the placeholder styles; a CSV row
       supplies its model number here verbatim so it is not double-prefixed. */
   sku?: string;
+  photoFolder?: string;
   color: string;
   family: ColorFamily;
   upper: UpperMaterial;
@@ -30,6 +32,7 @@ export interface Seed {
   last?: [name: string, code: string];
   tannery?: string;
   widths?: WidthFitting[];
+  sizes?: string[];
   soleMm?: number;
   lining?: string;
   breakIn?: string;

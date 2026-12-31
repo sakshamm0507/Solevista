@@ -10,7 +10,7 @@ import styles from './EnquiryDrawer.module.css';
    There is no checkout — the drawer sends the cart to the shop and the reply
    arrives in the customer's messages. /cart is the same thing, full width. */
 
-export function EnquiryDrawer({ brand }: { brand: string }) {
+export function EnquiryDrawer({ brand, salesEmail }: { brand: string; salesEmail: string }) {
   const { count, open, setOpen } = useEnquiry();
   const panel = useRef<HTMLDivElement>(null);
   const closeBtn = useRef<HTMLButtonElement>(null);
@@ -82,7 +82,7 @@ export function EnquiryDrawer({ brand }: { brand: string }) {
         </div>
 
         <div className={styles.body}>
-          <CartComposer brand={brand} layout="drawer" onNavigate={close} />
+          <CartComposer brand={brand} salesEmail={salesEmail} layout="drawer" onNavigate={close} />
           {count > 0 && (
             <Link href="/cart" className={styles.expand} onClick={close}>
               Open the full cart

@@ -23,6 +23,7 @@ const WELTED: ReadonlySet<Construction> = new Set<Construction>([
 ]);
 
 const MATERIAL_LABEL: Record<UpperMaterial, string> = {
+  unknown: 'material to confirm',
   full_grain_calf: 'full-grain calf',
   shell_cordovan: 'shell cordovan',
   museum_calf: 'museum calf',
@@ -44,6 +45,7 @@ const MATERIAL_LABEL: Record<UpperMaterial, string> = {
 
 /* Care advice belongs to the material, not to the style. */
 const CARE_BY_MATERIAL: Record<UpperMaterial, string> = {
+  unknown: 'Ask us for care advice for this article before using a cleaner or polish.',
   full_grain_calf: 'Cedar trees after every wear. Cream polish monthly, wax on the toe and heel only. Never dry near a radiator.',
   shell_cordovan: 'A deer bone or the back of a spoon for the ripples. Cordovan cream twice a year, no more.',
   museum_calf: 'Neutral cream only. Pigmented polish will flatten the hand-antiquing you paid for.',
@@ -87,12 +89,10 @@ function slugify(s: string): string {
 function specCopy(seed: Seed, construction: Construction | null): string {
   const parts: string[] = [];
   if (construction) parts.push(`${CONSTRUCTION_TEXT[construction]}.`);
-  parts.push(`${MATERIAL_LABEL[seed.upper][0].toUpperCase()}${MATERIAL_LABEL[seed.upper].slice(1)} upper`);
-  parts.push(
-    seed.soleMm
-      ? `on a ${seed.soleMm}mm ${SOLE_TEXT[seed.sole]} sole.`
-      : `on a ${SOLE_TEXT[seed.sole]} sole.`,
-  );
+  if (seed.upper !== 'unknown') parts.push(`${MATERIAL_LABEL[seed.upper]} upper.`);
+  if (seed.sole !== 'unknown') parts.push(seed.soleMm
+    ? `${seed.soleMm}mm ${SOLE_TEXT[seed.sole]} sole.`
+    : `${SOLE_TEXT[seed.sole]} sole.`);
   if (seed.lining) parts.push(`${seed.lining}.`);
   return parts.join(' ');
 }
@@ -132,12 +132,14 @@ export const PRODUCTS: Product[] = SOURCE.seeds.map((seed) => {
 
   return {
     sku,
+    photo_folder: seed.photoFolder ?? `/photography/${sku}`,
     slug: slugify(`${seed.name} ${seed.color}`),
     style_name: seed.name,
     style_code: seed.code,
 
     department: category.department,
     category: category.slug,
+    also_categories: seed.alsoCategories ?? [],
     size_profile: category.size_profile,
 
     construction,
@@ -146,7 +148,7 @@ export const PRODUCTS: Product[] = SOURCE.seeds.map((seed) => {
     sole_material: seed.sole,
     sole_thickness_mm: seed.soleMm ?? null,
     welt_stitch_visible: construction ? WELTED.has(construction) : null,
-    resoleable: construction ? STITCHED.has(construction) : false,
+    resoleable: construction ? STITCHED.has(construction) : null,
 
     last_name: seed.last?.[0] ?? null,
     last_code: seed.last?.[1] ?? null,
@@ -156,9 +158,9 @@ export const PRODUCTS: Product[] = SOURCE.seeds.map((seed) => {
     color_family: seed.family,
     swatch_image_ref: `/api/swatch/${sku}`,
 
-    country_of_make: 'Made in India',
+    country_of_make: SOURCE.origin === 'csv' ? null : 'Made in India',
     width_fittings: widths,
-    sizes: buildSizes(sku, category.size_profile, widths),
+    sizes: buildSizes(sku, category.size_profile, widths, seed.sizes),
 
     price: seed.price * 100,
     mrp: seed.mrp ? seed.mrp * 100 : null,
@@ -171,7 +173,9 @@ export const PRODUCTS: Product[] = SOURCE.seeds.map((seed) => {
     images: IMAGE_ROLE_SEQUENCE.map((role) => ({
       ref: `/api/img/${sku}/${role}`,
       role,
-      alt: ROLE_ALT[role].replace('{m}', material),
+      alt: SOURCE.origin === 'csv'
+        ? `${seed.name}, ${role.replaceAll('_', ' ')}`
+        : ROLE_ALT[role].replace('{m}', material),
     })),
     editorial_copy: seed.note,
     spec_copy: specCopy(seed, construction),
